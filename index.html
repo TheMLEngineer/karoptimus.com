@@ -82,9 +82,9 @@ td a{min-height:27px}
 <tbody>
 <tr>
 <td class="quiet"><time datetime="2026-12-23">23 Dec 2026</time></td>
-<td>PCIe link check: flags a GPU whose link trained below what it supports<br><span class="quiet small">RTX 4090 Laptop GPU, Gen4 x8 under load<br>Code by Claude, an AI. Run on my own laptop.</span></td>
+<td>GPU PCIe link test. Runs on AutoVal, the Open Compute Project's open-source hardware test framework<br><span class="quiet small">RTX 4090 Laptop GPU: held Gen4 x8 in all 36 readings under load, the most that GPU and slot allow together. The GPU alone could use x16.<br>In simulation it caught all 10 planted link faults, passed all 4 healthy setups, and reported an error, never a PASS, in the 5 cases it couldn't judge.<br>Code by Claude, an AI, from public sources. Run on my own laptop.</span></td>
 <td class="verdict">PASS</td>
-<td><a href="evidence/pcie-link-check.json">Report (JSON)</a><!--CODE-LINK--></td>
+<td><a href="evidence/pcie-link.json">Report (JSON)</a><br><a href="evidence/pcie-link-ocp-log.txt">OCP log</a><br><a href="evidence/planted-faults.json">Planted faults (JSON)</a><!--CODE-LINK--></td>
 </tr>
 </tbody>
 </table>
