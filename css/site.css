@@ -32,7 +32,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, "Cascadia Code", monosp
 .bar a { font-size: 0.875rem; color: var(--soft); }
 .bar .place { padding: 14px 0; }
 .bar a:hover { color: var(--ink); text-decoration: none; }
-.bar .name { color: var(--ink); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; margin-right: auto; padding: 10px 0; }
+.bar .name { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; margin-right: auto; padding: 10px 0; }
 main { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
 /* Things to press */
@@ -232,6 +232,24 @@ select, input[type="file"] { font: inherit; font-size: 0.9375rem; color: var(--i
 .said .now { visibility: visible; opacity: 1; transition: opacity 0.35s; }
 .voice .said + .fine { margin-top: 20px; }
 
+/* Karo's map: the drawing of the report, with the colours of this page */
+.drawn { --card: #111113; --good: var(--ok); --warning: #ff9f0a; --critical: var(--fail); --muted: #98989d; --line: #38383c; margin-top: 72px; }
+.drawn figcaption { margin-bottom: 34px; }
+.drawn h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.026em; margin-bottom: 12px; }
+.drawn p { color: var(--soft); max-width: 68ch; }
+.map { display: block; width: 100%; height: auto; }
+.map.tall { display: none; }
+
+/* Eight wishes, eight signs */
+.kinds { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 80px); }
+.kinds li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; align-items: start; }
+.kinds .glyph { width: 56px; height: 56px; }
+.kinds p { color: var(--soft); }
+.kinds .fine { color: var(--quiet); margin-top: 4px; }
+.free { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(32px, 6vw, 80px); margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--edge); }
+.free p { color: var(--soft); }
+.free strong { color: var(--ink); font-weight: 600; }
+
 /* How it works */
 .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 32px 72px; align-items: center; }
 .try h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.026em; margin-bottom: 12px; }
@@ -321,7 +339,7 @@ footer .by { color: var(--ink); font-size: 1rem; }
 
 @media (max-width: 800px) {
   .bar .place { display: none; }
-  .three, .pillars, .tiles, .try, .voice { grid-template-columns: minmax(0, 1fr); }
+  .three, .pillars, .tiles, .try, .voice, .kinds, .free { grid-template-columns: minmax(0, 1fr); }
   .tile, .tile.wide, .tile.half { grid-column: 1 / -1; min-height: 0; padding-top: 44px; }
   .pillars { gap: 34px; }
   .count { margin-bottom: 10px; }
@@ -337,6 +355,8 @@ footer .by { color: var(--ink); font-size: 1rem; }
   .text td[data-label]:not(:first-child)::before { content: attr(data-label) ": "; color: var(--quiet); }
 }
 @media (max-width: 520px) {
+  .map { display: none; }
+  .map.tall { display: block; max-width: 360px; margin: 0 auto; }
   .module { border-radius: 24px; padding-left: 18px; padding-right: 18px; }
   .bars { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .bars dd { margin-bottom: 12px; }
