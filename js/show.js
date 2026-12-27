@@ -1,6 +1,6 @@
 // Draws a report. Every word goes in as text and never as HTML, because a report may come from a stranger's file.
-import { match, speed } from "./estimate.js";
-import { CATALOG, COMMANDS, HELP, REASONS } from "./generated.js";
+import { speed } from "./estimate.js";
+import { CATALOG, HELP, REASONS, ROOFLINE } from "./generated.js";
 
 /** el("p", {class: "soft"}, "text", child, ...) */
 export function el(name, attributes = {}, ...children) {
@@ -71,6 +71,9 @@ const and = words => words.length < 2 ? words.join("") : `${words.slice(0, -1).j
 const value_of = (report, test_id, name) =>
   report.tests.find(test => test.id === test_id)?.metrics?.find(metric => metric.name === name)?.value;
 
+const parts_of = report => Object.keys(PARTS).filter(test_id => report.tests.some(test => test.id === test_id
+  && ["OK", "FAIL"].includes(test.status))).map(test_id => PARTS[test_id]);
+
 /** One headline, one sentence about speed, and how much was looked at. An OK never says more than that. */
 export function verdict_words(report) {
   const of = Object.fromEntries(report.tests.map(test => [test.id, test.status]));
@@ -81,55 +84,65 @@ export function verdict_words(report) {
     value_of(report, "RAM-01", "gb_tested")];
   const looked = and([parts[0] && `${parts[0]} large products on the graphics card`, parts[1] && `${parts[1]}${parts[0] ? "" : " large products"} on the processor`,
     parts[2] && `${number(1000 * parts[2])} MB of memory`].filter(Boolean));
-  const scope = `Looked at in ${Math.round(seconds)} seconds: ${looked || "very little"}. A browser sees no more than that, so this isn't the whole machine.`;
+  const scope = `Checked for ${Math.round(seconds)} seconds: ${looked || "very little"}. The verdict covers exactly that.`;
   if (!report.detector_proof.verified) {
-    return { title: "The detector missed a planted fault.", line: "So nothing it says about this device counts. Close other programs and run it again.", scope };
+    return { status: "FAIL", title: "The alarm missed a planted fault.", line: "So nothing it says about this device counts. Close other programs and run it again.", scope };
   }
   if (wrong.length) {
-    return { title: `Your ${and(wrong)} gave wrong results.`, line: "Run the check again. If it comes back, don't trust this device with an AI or with anything important, and have it repaired.", scope };
+    return { status: "FAIL", title: `Your ${and(wrong)} gave wrong results.`, line: "Run the check again. If it comes back, don't trust this device with an AI or with anything important, and have it repaired.", scope };
   }
-  if (!right.length) return { title: "This browser didn't let us check enough.", line: "Try another browser, or use the app.", scope };
-  const slow = [["COOL-01", "it got slower during 20 seconds of full work"], ["VRAM-04", "its graphics memory was slower than in the run before"],
-    ["AI-01", "it didn't reach its forecast speed, so another program may be using it"]]
+  if (!right.length) return { status: "NOT_CHECKED", title: "There is more to see than this browser shows.", line: "The app reaches the hardware directly.", scope };
+  const slow = [["COOL-01", "it eased off during 20 seconds of full work"], ["VRAM-04", "its graphics memory was slower than in the run before"],
+    ["AI-01", "it stayed below its forecast speed, so another program may be using it"]]
     .filter(([test_id]) => ["NOTE", "FAIL"].includes(of[test_id])).map(([, words]) => words);
-  return { title: `Your ${and(right)} calculated accurately.`, scope,
-    line: slow.length ? `But ${and(slow)}.` : of["COOL-01"] === "OK" ? "And it kept its speed during 20 seconds of full work." : null };
+  return { status: slow.length ? "NOTE" : "OK", title: `Your ${and(right)} calculated without a single error.`, scope,
+    line: slow.length ? `One thing to know: ${and(slow)}.` : of["COOL-01"] === "OK" ? "And it kept its speed during 20 seconds of full work. Well done, machine." : "Every planted fault was caught before that." };
 }
 
-export function tile(big, words) {
-  return el("div", {}, el("strong", {}, big), el("p", {}, words));
+export function tile(name, big, words) {
+  return el("div", {}, el("h3", {}, name), el("strong", {}, big), el("p", {}, words));
 }
 
-export function speed_words(report) {
-  const card = value_of(report, "VRAM-04", "measured_gb_s"), memory = value_of(report, "RAM-01", "mb_s");
-  if (card) return [`${number(card)} GB/s`, "measured inside your graphics memory. This speed decides how fast an AI writes"];
-  if (memory) return [`${number(memory / 1000)} GB/s`, "copied by one core of your processor. Without a graphics card, the app measures the rest"];
-  return ["–", "No memory speed could be measured"];
+export function math_words(report) {
+  const counts = [["GPU-01", "wrong_products"], ["CPU-02", "mismatches"], ["RAM-01", "mismatched_bits"]]
+    .map(([test_id, name]) => value_of(report, test_id, name)).filter(count => typeof count === "number");
+  const errors = counts.reduce((sum, count) => sum + count, 0), parts = parts_of(report);
+  if (!counts.length) return ["Not yet", "This browser opened neither the graphics card nor enough memory. The app reaches both."];
+  return [`${errors.toLocaleString("en-US")} error${errors === 1 ? "" : "s"}`, errors
+    ? `Every result was checked, on the ${and(parts)}, and some were wrong.`
+    : `Every result was checked, on the ${and(parts)}. None was off, not even by one bit.`];
 }
 
-/** The largest model that fits. Its size stands in its name, such as qwen3-8b. */
-export function ai_words(report) {
-  if (report.verdict.ai_setup !== "allowed") return ["Not yet", "First clear up what this check found. A machine that calculates wrong gets no AI"];
-  const best = report.match?.candidates.find(one => one.fits);
-  if (!best) return ["App first", "The browser doesn't tell enough about your memory. Choose it here, or let the app measure it"];
-  const name = best.model.replace(/-(instruct|q\d).*$/, ""), size = best.model.match(/(\d+(?:\.\d+)?b)(?![a-z])/i)?.[1].toUpperCase();
-  return [size ?? "Yes", `the largest private AI that should fit: ${name}. By estimate ${best.forecast_tok_s === null
-    ? "only, its speed is measured when it first runs" : `about ${best.forecast_tok_s.toFixed(0)} tokens per second`}`];
+/** Speed in words that mean something: does it stay fast, and how would an AI feel on it? */
+export function heat_words(report) {
+  const heat = report.tests.find(test => test.id === "COOL-01"), ratio = value_of(report, "COOL-01", "hot_speed_ratio");
+  const best = report.match?.candidates.find(one => one.fits && one.forecast_tok_s !== null);
+  const size = best?.model.match(/(\d+(?:\.\d+)?b)(?![a-z])/i)?.[1].toUpperCase();
+  const pace = best && best.forecast_tok_s / ROOFLINE.reading_tok_s;
+  const feel = best && size ? ` A private AI with ${size} parameters would write ${pace >= 3 ? "far faster than you read"
+    : pace >= 1 ? "faster than you read" : "slower than you read"}, by estimate about ${Math.round(best.forecast_tok_s)} tokens a second.` : "";
+  if (typeof ratio !== "number") return ["Not measured", `The page has to stay in front for this part.${feel}`];
+  const share = Math.min(100, Math.round(100 * ratio));
+  return heat.status === "OK" ? ["Steady", `After 20 seconds of full work it still ran at ${share}% of its first speed.${feel}`]
+    : ["Eases off", `In 20 seconds of full work it went down to ${share}% of its first speed. More air under the machine often helps.${feel}`];
 }
 
-const SIZES = [2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 48, 64, 96, 128];
+const MAKERS = { nvidia: "NVIDIA", amd: "AMD", intel: "Intel", apple: "Apple", qualcomm: "Qualcomm", arm: "Arm",
+  "img-tec": "Imagination", samsung: "Samsung" };
 
-/** The browser hides how much memory there is, so the person can say it. `on_change` gets the new estimate. */
-export function choice_of_memory(report, on_change) {
-  const found = report.match, on_card = report.machine.gpus.length > 0, least = found.fast_memory_free_gb;
-  const choice = el("select", { id: "memory" }, el("option", { value: String(least) },
-    least ? `at least ${number(least)} GB` : "unknown"), ...SIZES.map(gb => el("option", { value: String(gb) }, `${gb} GB`)));
-  choice.addEventListener("change", () => on_change(match(Number(choice.value), found.bandwidth_gb_s, on_card)));
-  return el("label", {}, on_card ? "Your graphics memory " : "Your free memory ", choice);
+/** What this browser told about the machine. What it keeps to itself isn't a fault of anybody, so nothing is said. */
+export function hardware_words(report) {
+  const { os, cpu, ram_gb, gpus } = report.machine, threads = parseInt(cpu, 10);
+  const [first, ...rest] = (gpus[0]?.name ?? "").split(" "), maker = MAKERS[first.toLowerCase()];
+  const kind = maker && rest.length ? ` (${rest.join(" ")})` : "";
+  const memory = /size of the memory/.test(cpu) ? null : `at least ${number(ram_gb)} GB of memory`;
+  return [gpus.length ? `${maker ?? "Graphics"} + ${threads} threads` : `${threads} threads`, `${and([gpus.length
+    ? `${maker ? `${maker} graphics${kind}` : "A graphics card"} through WebGPU` : null, `${threads} processor threads`, memory]
+    .filter(Boolean))}, on ${os}.`];
 }
 
 export function models_table(report) {
-  if (!report.match) return el("p", { class: "fine" }, "No memory speed was measured, so there is no estimate.");
+  if (!report.match) return el("p", { class: "fine" }, "The app reads your free memory to the megabyte and then names the models that fit.");
   return el("div", {}, el("p", { class: "fine" }, report.machine.gpus.length
     ? `An estimate from the ${number(report.match.bandwidth_gb_s)} GB/s measured above. No language model ran in this page.`
     : "What fits is an estimate. How fast it would write is unknown until a model has really run on this processor."),
@@ -139,7 +152,7 @@ export function models_table(report) {
       el("td", { class: "number" }, `${(one.weights_gb + one.kv_gb).toFixed(1)} GB with its chat`), el("td", {}, speed(one))))))));
 }
 
-// ---- Copy, the next step, files ----
+// ---- Copy, files ----
 
 /** Older browsers, and pages without https, have no clipboard for scripts. The old command still works there. */
 async function copied(text, line) {
@@ -154,24 +167,14 @@ async function copied(text, line) {
   }
 }
 
-/** A command with a button that copies it. */
-export function command(text) {
+/** A command with a button that copies it. A slim one stays on one line and is copied whole. */
+export function command(text, slim = false) {
   const button = el("button", { type: "button", "aria-live": "polite" }, "Copy"), line = el("pre", {}, el("code", {}, text));
   button.addEventListener("click", async () => {
     button.textContent = await copied(text, line);
     setTimeout(() => { button.textContent = "Copy"; }, 1800);
   });
-  return el("div", { class: "command" }, line, button);
-}
-
-/** The way on from here, for this system. */
-export function next_step(os) {
-  const line = COMMANDS[{ Linux: "linux", Windows: "windows", macOS: "macos" }[os]];
-  return [el("h3", {}, "Want all 71 tests and Karo, your offline AI?"),
-    el("p", {}, line ? `The app also reads temperatures, error counters and the drive. One line for ${os}, and nothing stays installed:`
-      : os === "Android" ? "The Android app goes into closed testing next. On a computer you can run it today."
-        : "The app runs on Linux, Windows and macOS."),
-    line ? command(line) : null, el("a", { class: "more", href: "#get" }, line ? "All ways to get the app" : "Get the app")].filter(Boolean);
+  return el("div", { class: slim ? "command slim" : "command" }, line, button);
 }
 
 export function save(name, text, type = "application/json") {

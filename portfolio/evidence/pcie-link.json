@@ -1,0 +1,28 @@
+{
+    "pcie_link": {
+        "framework": "OCP AutoVal, commit 96c2c7362d51",
+        "gpus": [
+            {
+                "address": "0000:01:00.0",
+                "gpu": 0,
+                "gpu_allows": "Gen4 x16",
+                "idle": "Gen1 x8",
+                "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+                "readings_below_wanted": 0,
+                "slot_allows": "Gen5 x8",
+                "wanted": "Gen4 x8",
+                "worst_under_load": "Gen4 x8"
+            }
+        ],
+        "readings_under_load": 36,
+        "spec_given": {
+            "gen": null,
+            "width": null
+        },
+        "time": "2026-12-23T19:35:18+05:30"
+    },
+    "revision": "<unknown>",
+    "revision_epochtime": "<unknown>",
+    "test_summary": "PcieLink \n    Loads every GPU, reads its PCIe link until the load ends, and judges the worst reading.\n    An idle GPU slows its link on purpose, so readings taken outside the load don't count. Parameters: load for 8 s, spec given: none",
+    "version": "<unknown>"
+}

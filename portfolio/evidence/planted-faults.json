@@ -1,0 +1,119 @@
+{
+  "what": "Simulated readings, not real faulty hardware",
+  "cases": [
+    {
+      "planted": "nothing: Gen1 at idle, Gen4 x16 under load",
+      "wanted": "PASS",
+      "got": "PASS",
+      "right": true
+    },
+    {
+      "planted": "nothing: the slot has 8 lanes, and all 8 work",
+      "wanted": "PASS",
+      "got": "PASS",
+      "right": true
+    },
+    {
+      "planted": "stuck at Gen3",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "drops to Gen1 in one reading, mid-load",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "drops to 4 lanes in one reading, against a spec of 16",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "half the lanes lost, against a spec of 16",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "the slot has only 8 lanes, against a spec of 16",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "nothing: 8 of 16 lanes, which is what the spec says",
+      "wanted": "PASS",
+      "got": "PASS",
+      "right": true
+    },
+    {
+      "planted": "half the lanes lost, no spec given",
+      "wanted": "INPUT_ERR",
+      "got": "INPUT_ERR",
+      "right": true
+    },
+    {
+      "planted": "slot set to Gen3, against a spec of Gen4",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "only the kernel sees the drop",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "the second of two GPUs is slow",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "one of two GPUs is missing",
+      "wanted": "PCIE_ERR",
+      "got": "PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "too slow and too narrow at once: both get reported",
+      "wanted": "PCIE_ERR+PCIE_ERR",
+      "got": "PCIE_ERR+PCIE_ERR",
+      "right": true
+    },
+    {
+      "planted": "nothing, but the kernel shows no registers",
+      "wanted": "PASS",
+      "got": "PASS",
+      "right": true
+    },
+    {
+      "planted": "the GPU load dies",
+      "wanted": "TOOL_ERR",
+      "got": "TOOL_ERR",
+      "right": true
+    },
+    {
+      "planted": "the load ends before any reading",
+      "wanted": "TOOL_ERR",
+      "got": "TOOL_ERR",
+      "right": true
+    },
+    {
+      "planted": "the link speed can't be read",
+      "wanted": "TOOL_ERR",
+      "got": "TOOL_ERR",
+      "right": true
+    },
+    {
+      "planted": "the NVIDIA driver doesn't answer",
+      "wanted": "TOOL_ERR",
+      "got": "TOOL_ERR",
+      "right": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "check": "pcie-link",
+  "time": "2026-12-23T01:37:55+05:30",
+  "source": "live, under load for 8 s",
+  "idle": [
+    "GPU0: Gen1 x8"
+  ],
+  "result": "PASS",
+  "gpus": [
+    {
+      "gpu": 0,
+      "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "bus_id": "00000000:01:00.0",
+      "supports": "Gen4 x8",
+      "best_seen": "Gen4 x8",
+      "samples": 30,
+      "result": "PASS",
+      "problems": []
+    }
+  ],
+  "second_witness": {
+    "source": "Linux kernel, /sys/bus/pci/devices/0000:01:00.0",
+    "best_seen": "16.0 GT/s PCIe x8",
+    "supports": "16.0 GT/s PCIe x16",
+    "slot_supports": "32.0 GT/s PCIe x8"
+  }
+}

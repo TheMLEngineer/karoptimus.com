@@ -29,6 +29,6 @@ export function match(memory_gb, gb_s, on_card) {
 }
 
 export function speed(found) {
-  if (!found.fits) return "Too large for this memory";
+  if (!found.fits) return "The app checks whether it fits";
   return found.forecast_tok_s === null ? USUAL.speed_later : `about ${found.forecast_tok_s.toFixed(0)} tokens/s`;
 }

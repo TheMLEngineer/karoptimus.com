@@ -1,9 +1,11 @@
-// The place to get the app: one tab for each system, this one first, and buttons that copy. Without this script all
+// The place to get the app: one choice for each system, this one first, and buttons that copy. Without this script all
 // systems stand below each other.
 import { machine_of_this_page } from "./check.js";
 import { command, el } from "./show.js";
 
 const tabs = document.getElementById("tabs"), panels = [...document.querySelectorAll(".panel[data-system]")];
+const lines = root => root.querySelectorAll(".command").forEach(block =>
+  block.replaceWith(command(block.querySelector("code").textContent.trim(), block.classList.contains("slim"))));
 
 function choose(place, focus = false) {
   panels.forEach((panel, at) => { panel.hidden = at !== place; });
@@ -14,8 +16,19 @@ function choose(place, focus = false) {
   if (focus) tabs.children[place].focus();
 }
 
+/** The download for this system once more, for the end of the check. A phone gets the way to the other systems. */
+export function offer() {
+  const { os } = machine_of_this_page(), here = panels.find(panel => panel.dataset.system === os)?.querySelector(".offer");
+  const made = here ? here.cloneNode(true) : el("div", { class: "offer" },
+    el("a", { class: "pill large", href: "#get" }, "Get KarOptimus for your computer"));
+  lines(made);
+  return made;
+}
+
 panels.forEach((panel, place) => {
-  const tab = el("button", { type: "button", role: "tab", id: `tab-${panel.id}`, "aria-controls": panel.id }, panel.dataset.system);
+  const { system, state } = panel.dataset;
+  const tab = el("button", { type: "button", role: "tab", id: `tab-${panel.id}`, "aria-controls": panel.id }, system,
+    state && el("small", {}, state));
   tab.addEventListener("click", () => choose(place));
   tabs.append(tab);
   panel.setAttribute("role", "tabpanel");
@@ -31,5 +44,4 @@ tabs.addEventListener("keydown", event => {
 const { os } = machine_of_this_page();
 choose(Math.max(0, panels.findIndex(panel => panel.dataset.system === os)));
 tabs.hidden = false;
-
-for (const block of document.querySelectorAll(".command")) block.replaceWith(command(block.textContent.trim()));
+lines(document);

@@ -12,7 +12,6 @@ export class Stopped extends Error {}
 const HEAT_MS = 10000;          // two times: 10 s against 10 s
 const SAMPLE_MS = 200;
 const STALL_MS = 60;
-export const PLAN_S = 30;       // for the progress bar
 
 const metric = (name, value, unit, extra = {}) => ({ name, value, unit, ...extra });
 const round = (value, places) => Number(value.toFixed(places));
@@ -90,7 +89,7 @@ export class Check {
       }
       this.show("card", this.card?.name ?? null);
       await this.prove();
-      const tests = { "GPU-01": this.gpu_01, "VRAM-04": this.vram_04, "CPU-02": this.cpu_02, "RAM-01": this.ram_01,
+      const tests = { "GPU-01": this.gpu_01, "CPU-02": this.cpu_02, "RAM-01": this.ram_01, "VRAM-04": this.vram_04,
         "AI-01": this.ai_01, "COOL-01": this.cool_01 };
       for (const [test_id, test] of Object.entries(tests)) await this.one(test_id, test);
       this.go_on();
@@ -157,34 +156,39 @@ export class Check {
     this.go_on();
 
     start = performance.now();
-    const slowdown = async stall => {       // eight equal pieces of work, one of them held up for real
-      const took = [];
-      for (let i = 0; i < 8; i++) {
-        const begun = performance.now();
-        await this.crew.ask(0, "heat", { ms: 12 });
-        if (stall && i === 5) await sleep(STALL_MS);
-        took.push(performance.now() - begun);
-      }
-      return Math.max(...took) / median(took);
+    const piece = async (held_up = 0) => {      // equal pieces of work, and the last one is held up for real
+      const begun = performance.now();
+      await this.crew.ask(0, "heat", { ms: 12 });
+      if (held_up) await sleep(held_up);
+      return performance.now() - begun;
     };
-    const slow = await slowdown(true), usual = await slowdown(false);
-    add("STALL", performance.now() - start, [metric("slowdown", round(slow, 2), "ratio"),
-      metric("clean_slowdown", round(usual, 2), "ratio")]);
-    this.go_on();
-
-    start = performance.now();
-    const data = crypto.getRandomValues(new Uint8Array(65536)), before = sha256(data), again = sha256(data);
-    data[this.seed % data.length] ^= 1 << this.seed % 8;
-    add("CORRUPT", performance.now() - start, [metric("sha256_equal", sha256(data) === before, "bool"),
-      metric("clean_sha256_equal", again === before, "bool")]);
-    this.go_on();
-
-    start = performance.now();
-    const speeds = [];
-    for (let i = 0; i < 6; i++) {
-      const { done, ms } = await this.crew.ask(0, "heat", { ms: 25 });
-      speeds.push(done / ms);
+    // As in the app, each piece is compared with its neighbour. Another program that gets in the way for a moment
+    // slows one pair, and the middle one of eight pairs doesn't notice.
+    const before = [], after = [];
+    for (let i = 0; i < 8; i++) {
+      before.push(await piece());
+      after.push(await piece());
     }
+    const usual = median(before), slow = await piece(Math.max(STALL_MS, 4 * usual)) / usual;
+    add("STALL", performance.now() - start, [metric("slowdown", round(slow, 2), "ratio"),
+      metric("clean_slowdown", round(median(after.map((ms, i) => ms / before[i])), 2), "ratio")]);
+    this.go_on();
+
+    start = performance.now();
+    const data = crypto.getRandomValues(new Uint8Array(65536)), whole = sha256(data), again = sha256(data);
+    data[this.seed % data.length] ^= 1 << this.seed % 8;
+    add("CORRUPT", performance.now() - start, [metric("sha256_equal", sha256(data) === whole, "bool"),
+      metric("clean_sha256_equal", again === whole, "bool")]);
+    this.go_on();
+
+    start = performance.now();
+    // Six values, each the middle one of three pieces of work that lie apart in time, for the same reason.
+    const pieces = [];
+    for (let i = 0; i < 18; i++) {
+      const { done, ms } = await this.crew.ask(0, "heat", { ms: 12 });
+      pieces.push(done / ms);
+    }
+    const speeds = [0, 1, 2, 3, 4, 5].map(i => median([pieces[i], pieces[i + 6], pieces[i + 12]]));
     const jump = values => Math.max(...values.map(value => 100 * Math.abs(value - median(values)) / median(values)));
     const wrong = speeds.map((value, i) => i === 3 ? value * 4 : value);
     add("READING", performance.now() - start, [metric("largest_jump_pct", round(jump(wrong), 1), "%"),
@@ -409,12 +413,12 @@ export class Check {
         front_end: "web", app_version: VERSION, registry_version: REGISTRY.version, registry_sha256: REGISTRY.sha256,
         exit_code: exit_code(judged) },
       machine: { id: this.run_id, os, ram_gb: ram_gb ?? filled_gb,
-        cpu: `${cores} threads, the browser hides the name${ram_gb ? "" : " and the size of the memory"}`,
+        cpu: `${cores} threads. The browser keeps the name${ram_gb ? "" : " and the size of the memory"} private`,
         gpus: this.card ? [{ name: this.card.name, vram_gb: null }] : [], drivers: {} },
       verdict: { ...judged.verdict, next_steps: first ? HELP[first.code].next.slice(0, 3) : [] },
       detector_proof: { verified: faults.every(fault => fault.caught), faults },
       tests: judged.tests.map(test => this.result_of(test.id)),
-      match: gb_s ? match(known_gb, gb_s, Boolean(this.card)) : null,
+      match: gb_s && known_gb ? match(known_gb, gb_s, Boolean(this.card)) : null,
       telemetry: { file: "telemetry.jsonl", sha256: sha256(stream), lines: this.telemetry.length, loop_hz: 1000 / SAMPLE_MS },
       files: [],
     };
