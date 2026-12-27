@@ -74,6 +74,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 .die figcaption p { margin: 0 auto; max-width: 60ch; text-wrap: balance; }
 #cell-told { min-height: 6.4em; color: var(--soft); }
 #cell-told strong { display: block; color: var(--ink); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.018em; }
+.test-id { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 980px; color: var(--quiet); font-size: 0.75rem; }
+#cell-told .test-id { margin-right: 8px; }
 #cell-told .part { display: block; color: var(--quiet); font-size: 0.9375rem; }
 #cell-told .words { display: block; margin-top: 8px; }
 #cell-told .here { color: var(--quiet); }

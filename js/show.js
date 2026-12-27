@@ -1,6 +1,6 @@
 // Draws a report. Every word goes in as text and never as HTML, because a report may come from a stranger's file.
 import { speed } from "./estimate.js";
-import { CATALOG, HELP, REASONS, ROOFLINE } from "./generated.js";
+import { HELP, NAMES, PROCESSORS, REASONS, ROOFLINE } from "./generated.js";
 
 /** Puts parts into a place, with a space between two of them. A box around a text says nothing to somebody who hears the
  * page or copies it: without the space, "Android" and "In Closed Testing" become one word. */
@@ -25,11 +25,7 @@ export function el(name, attributes = {}, ...children) {
 const WORDS = { OK: "OK", NOTE: "Note", FAIL: "Fail", NOT_CHECKED: "Not checked" };
 export const status = value => el("span", { class: `status ${value in WORDS ? value : "NOT_CHECKED"}` }, WORDS[value] ?? "Not checked");
 
-const NAMES = {
-  "GPU-01": "The card multiplies", "VRAM-04": "The card's memory copies", "CPU-02": "The processor multiplies",
-  "RAM-01": "Main memory keeps its bits", "AI-01": "The speed forecast holds", "COOL-01": "Still fast when hot",
-};
-export const plain_name = test_id => NAMES[test_id] ?? CATALOG.tests.find(test => test.id === test_id)?.name ?? "";
+export const plain_name = test_id => Object.hasOwn(NAMES, test_id) ? NAMES[test_id] : test_id;
 
 const number = value => typeof value !== "number" ? String(value) : Math.abs(value) >= 100
   ? Math.round(value).toLocaleString("en-US") : String(Number(value.toPrecision(3)));
@@ -53,17 +49,41 @@ export function test_row(test) {
     ? `${test.reason_code}: ${REASONS[test.reason_code] ?? "unknown reason"}. ` : "";
   const help = ["NOTE", "FAIL"].includes(test.status) && HELP[test.code] ? `${HELP[test.code].means} ` : "";
   return el("tr", {},
-    el("td", {}, plain_name(test.id), el("small", {}, test.id)),
+    el("td", {}, plain_name(test.id), el("small", {}, el("code", { class: "test-id" }, test.id))),
     el("td", {}, status(test.status)),
     el("td", {}, headline(test), el("small", {}, why + help + (test.coverage ?? "").replace(/^[a-z]/, letter => letter.toUpperCase()))));
 }
 
+/** The verdict of a report in words, the same as banner() in karoptimus/engine/reference.py: a headline with the names
+ * of the tests, and one calm sentence where a chip only met its heat limit. */
+export function banner(report) {
+  const { line, status: verdict } = report.verdict, of = Object.fromEntries(report.tests.map(test => [test.id, test]));
+  if ([2, 3].includes(report.run?.exit_code)) return [line, ""];
+  if (verdict === "NOT_CHECKED") return ["This run can't tell. No verdict is better than a wrong one.", ""];
+  const judged = report.tests.filter(test => test.status !== "NOT_CHECKED").length;
+  const found = report.tests.filter(test => test.status === verdict).map(test => test.id);
+  const brake = of["COOL-03"]?.metrics?.find(metric => metric.name === "hw_brake")?.value;
+  const calm = verdict === "NOTE" && of["COOL-03"]?.status === "NOTE" && brake === false && of["CPU-04"]?.status === "OK";
+  const checks = judged === 1 ? "check" : "checks", first = plain_name(found[0] ?? ""), what = verdict === "FAIL" ? "failed" : "with a note";
+  const told = verdict === "OK" ? (judged > 1 ? `All ${judged} checks OK` : "1 check OK")
+    : calm && found.length === 1 ? `All ${judged} checks healthy — 1 normal note: ${first}`
+    : `${found.length} of ${judged} ${checks} ${what}${found.length === 1 ? "" : ", first"}: ${first}`;
+  const plain = (report.machine?.cpu ?? "").replace(/\((?:R|TM|C)\)|[®™]/g, "").replace(/\s+/g, " ").trim();
+  const kind = PROCESSORS.find(([match]) => new RegExp(match).test(plain))?.[1] === "laptop" ? "laptop " : "";
+  const sentence = (of["COOL-03"]?.coverage ?? "").includes("slowed down 0 times")
+    ? "Your graphics card briefly reached a built-in limit under peak load, which is what it's for."
+    : `Your processor briefly hit its built-in ${kind}heat limit under peak load while still running at full speed.`;
+  return [(line.startsWith("SYNTHETIC: ") ? "SYNTHETIC: " : "") + told, calm ? `Nothing is broken. ${sentence}` : ""];
+}
+
 /** The sentence of the app itself, with its next steps. */
 export function verdict_box(report) {
-  const next = report.verdict.next_steps ?? [];
+  const next = report.verdict.next_steps ?? [], [title, calm] = banner(report);
   const faults = report.detector_proof.faults, real = faults.filter(fault => !fault.simulated);
   return el("div", { class: "official" },
-    el("p", { class: "verdict" }, status(report.verdict.status), " ", report.verdict.line),
+    el("p", { class: "verdict" }, status(report.verdict.status), " ", title),
+    calm ? el("p", {}, calm) : null,
+    title === report.verdict.line ? null : el("p", { class: "fine" }, report.verdict.line),
     el("p", { class: "fine" }, report.detector_proof.verified
       ? `Detector: ${real.filter(fault => fault.caught).length} of ${real.length} real planted faults caught, and the simulated one too.`
       : "The detector missed a planted fault. Nothing here may be trusted."),

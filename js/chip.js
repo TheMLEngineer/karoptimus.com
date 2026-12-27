@@ -1,18 +1,19 @@
 // The chip with one field for each test. Point at a field, slide a finger over it, or walk with the arrow keys, and the
-// line below says what this test would tell you.
+// line below names its test in plain words and says what it finds out.
 import { el, fill } from "./show.js";
 
 const die = document.getElementById("die"), told = document.getElementById("cell-told"), drawing = die.querySelector("svg");
 const cells = [...drawing.querySelectorAll(".cell")].map(field => {
   const [x, y, width, height] = ["x", "y", "width", "height"].map(name => Number(field.getAttribute(name)));
   const [name, words] = ["title", "desc"].map(tag => field.querySelector(tag).textContent);
-  return { field, x, y, width, height, name, words, part: field.dataset.part, here: Boolean(field.id) };
+  const { part, test } = field.dataset;
+  return { field, x, y, width, height, name, words, part, test, here: Boolean(field.id) };
 });
 const { width, height } = drawing.viewBox.baseVal;
 let at = 0;
 
 function choose(place, focus = false) {
-  const { field, name, part, words, here } = cells[place];
+  const { field, name, part, test, words, here } = cells[place];
   if (told.dataset.now !== name) {
     told.dataset.now = name;
     cells[at].field.removeAttribute("data-on");
@@ -22,8 +23,8 @@ function choose(place, focus = false) {
     field.setAttribute("data-on", "");
     field.setAttribute("aria-selected", "true");
     field.setAttribute("tabindex", "0");
-    fill(told, el("strong", {}, name), el("span", { class: "part" }, `${part}. If something is off, it says:`),
-      el("span", { class: "words" }, `“${words}”`, here ? el("span", { class: "here" }, "This one runs in your browser too.") : null));
+    fill(told, el("strong", {}, name), el("span", { class: "part" }, el("code", { class: "test-id" }, test), part),
+      el("span", { class: "words" }, words, here ? el("span", { class: "here" }, "This one runs in your browser too.") : null));
   }
   if (focus) field.focus({ preventScroll: true });
 }
@@ -45,10 +46,10 @@ function row(way) {
 }
 
 drawing.setAttribute("role", "listbox");
-cells.forEach(({ field, name, part, words }, place) => {
+cells.forEach(({ field, name, part, test, words }, place) => {
   field.setAttribute("role", "option");
   field.setAttribute("aria-selected", "false");
-  field.setAttribute("aria-label", `${name}, ${part}. If something is off, it says: ${words}`);
+  field.setAttribute("aria-label", `${name}. ${words} ${part}, ${test}.`);
   field.setAttribute("tabindex", place ? "-1" : "0");
   field.replaceChildren();                                    // or the browser's own hint would cover the drawing
   field.addEventListener("focus", () => choose(place));
