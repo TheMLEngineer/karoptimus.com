@@ -1,17 +1,19 @@
-// The check on the page. One tap starts it, nothing is asked first. It counts four steps for people, lights up the
-// chip below, and ends with a verdict in plain words. Everything an engineer wants to see goes into the drawer.
+// The check on the page. One tap starts it, nothing is asked first. It counts four steps for people, lights up its six
+// fields of the chip further down, and ends with a verdict in plain words. The drawer has everything for engineers.
 import { Check, Stopped } from "./check.js";
 import { offer } from "./get.js";
-import { el, hardware_words, heat_words, math_words, models_table, plain_name, save, test_row, tile, verdict_box,
-  verdict_words } from "./show.js";
+import { el, fill, hardware_words, heat_words, math_words, models_table, plain_name, put, save, test_row, tile,
+  verdict_box, verdict_words } from "./show.js";
 
 const at = id => document.getElementById(id);
+// The words of each step stand in the page, on the card that waits for the first tap.
+const LINES = [...at("ready").querySelectorAll("li")];
 const STEPS = [
-  { id: "alarm", words: "Testing our own alarm", tests: [] },
-  { id: "math", words: "Checking calculation accuracy", tests: ["GPU-01", "CPU-02", "RAM-01"] },
-  { id: "speed", words: "Measuring graphics & memory speed", tests: ["VRAM-04", "AI-01"] },
-  { id: "heat", words: "Checking heat stability", tests: ["COOL-01"] },
-];
+  { id: "alarm", tests: [] },
+  { id: "math", tests: ["GPU-01", "CPU-02", "RAM-01"] },
+  { id: "speed", tests: ["VRAM-04", "AI-01"] },
+  { id: "heat", tests: ["COOL-01"] },
+].map((step, place) => ({ ...step, words: LINES[place].firstElementChild.textContent }));
 const ORDER = STEPS.flatMap(step => step.tests);
 const SHARE = { "GPU-01": 7, "CPU-02": 3, "RAM-01": 4, "VRAM-04": 7, "AI-01": 6, "COOL-01": 70 };
 const FAULTS = {
@@ -29,6 +31,7 @@ const worst = tests => ["FAIL", "NOTE"].find(status => tests.some(test => test.s
 
 function show(part) {
   at("module").hidden = part === "idle";
+  at("ready").hidden = part !== "idle";
   for (const id of ["live", "report"]) at(id).hidden = id !== part;
 }
 
@@ -95,7 +98,7 @@ const on = {
   fault: ({ class: name, ms }) => {
     const [title, where] = FAULTS[name];
     waiting[name] = el("span", { class: "status running" }, "planted");
-    at("faults").append(el("li", {}, waiting[name], el("span", {}, title, el("small", {}, `${where}, ${ms.toFixed(0)} ms`))));
+    put(at("faults"), el("li", {}, waiting[name], el("span", {}, title, el("small", {}, `${where}, ${ms.toFixed(0)} ms`))));
     at("progress").value += 0.75;
   },
   proof: proof => {
@@ -114,7 +117,7 @@ const on = {
   end: test => {
     done.push(test);
     light(test.id, test.status);
-    at("rows").append(test_row(test));
+    put(at("rows"), test_row(test));
     at("progress").value = 3 + ORDER.slice(0, ORDER.indexOf(test.id) + 1).reduce((sum, name) => sum + SHARE[name], 0);
     const { id, tests } = STEPS.find(one => one.tests.at(-1) === test.id) ?? {};
     if (id) {
@@ -143,19 +146,19 @@ function finish(report) {
   };
   const { title, line, scope, status } = verdict_words(report), faults = report.detector_proof.faults.filter(fault => !fault.simulated);
   const caught = faults.filter(fault => fault.caught).length;
-  at("verdict").replaceChildren(el("span", { class: `seal ${status}`, "aria-hidden": "true" }), el("h2", {}, title),
+  fill(at("verdict"), el("span", { class: `seal ${status}`, "aria-hidden": "true" }), el("h2", {}, title),
     el("p", {}, line), el("p", { class: "fine" }, scope));
-  at("tiles").replaceChildren(
+  fill(at("tiles"),
     tile("Alarm verified", `${caught} of ${faults.length}`, caught === faults.length
       ? "We broke things on purpose, and this check noticed every time. So its verdict counts."
       : "This check missed a fault that it had planted itself. So its verdict doesn't count."),
     tile("Math accuracy", ...math_words(report)), tile("Speed & heat", ...heat_words(report)),
     tile("Hardware seen", ...hardware_words(report)));
-  at("next").replaceChildren(el("p", { class: "bridge" }, "Browsers lock away temperature sensors, SSD health, battery wear, and exact "
+  fill(at("next"), el("p", { class: "bridge" }, "Browsers lock away temperature sensors, SSD health, battery wear, and exact "
     + "free graphics memory to protect your privacy. Ready for all 71 checks and Karo, your offline AI?"), offer());
   at("official").replaceChildren(verdict_box(report));
   at("models").replaceChildren(models_table(report));
-  at("files").replaceChildren(button("save", "Download web_report.json", () => save("web_report.json", text)),
+  fill(at("files"), button("save", "Download web_report.json", () => save("web_report.json", text)),
     button("save-lines", "Download telemetry.jsonl", () => save("telemetry.jsonl", stream, "application/jsonl")));
   at("raw").textContent = text;
   at("die-told").textContent = "Six of 71 fields are lit. That's what a browser can reach. The app lights up the others.";
@@ -190,8 +193,8 @@ async function start() {
 }
 
 at("die-told").dataset.idle = at("die-told").textContent;
-for (const { id, words } of STEPS) at("steps").append(el("li", { id: `step-${id}`, class: "waiting" }, el("span", {}, words),
-  el("span", { class: "got" })));
+for (const { id, words } of STEPS) put(at("steps"), el("li", { id: `step-${id}`, class: "waiting" }, el("span", {}, words),
+  " ", el("span", { class: "got" })));
 at("stop").addEventListener("click", () => check?.stop());
 for (const button of document.querySelectorAll("button.start")) {
   button.addEventListener("click", start);

@@ -2,12 +2,24 @@
 import { speed } from "./estimate.js";
 import { CATALOG, HELP, REASONS, ROOFLINE } from "./generated.js";
 
+/** Puts parts into a place, with a space between two of them. A box around a text says nothing to somebody who hears the
+ * page or copies it: without the space, "Android" and "In Closed Testing" become one word. */
+export function put(place, ...parts) {
+  for (const part of parts.filter(part => part !== null && part !== undefined && part !== "")) {
+    const last = place.lastChild, apart = /\s$/.test(last?.data ?? "") || /^\s/.test(typeof part === "string" ? part : "");
+    if (last && !apart) place.append(" ");
+    place.append(part);
+  }
+  return place;
+}
+
+export const fill = (place, ...parts) => { place.replaceChildren(); return put(place, ...parts); };
+
 /** el("p", {class: "soft"}, "text", child, ...) */
 export function el(name, attributes = {}, ...children) {
   const made = document.createElement(name);
   for (const [key, value] of Object.entries(attributes)) made.setAttribute(key, value);
-  made.append(...children.filter(child => child !== null && child !== undefined));
-  return made;
+  return put(made, ...children);
 }
 
 const WORDS = { OK: "OK", NOTE: "Note", FAIL: "Fail", NOT_CHECKED: "Not checked" };
@@ -158,23 +170,28 @@ export function models_table(report) {
 async function copied(text, line) {
   try {
     await navigator.clipboard.writeText(text);
-    return "Copied ✓";
+    return true;
   } catch {
-    getSelection().selectAllChildren(line);
+    const shown = line ?? document.body.appendChild(el("span", { class: "hush" }, text));
+    if (line?.closest("details")) line.closest("details").open = true;
+    getSelection().selectAllChildren(shown);
     let done = false;
     try { done = document.execCommand("copy"); } catch { /* then it stays selected */ }
-    return done ? "Copied ✓" : "Selected";
+    if (!line) shown.remove();
+    return done;
   }
 }
 
-/** A command with a button that copies it. A slim one stays on one line and is copied whole. */
-export function command(text, slim = false) {
-  const button = el("button", { type: "button", "aria-live": "polite" }, "Copy"), line = el("pre", {}, el("code", {}, text));
+/** The button copies the text and says so for a moment. Where nothing can be copied, the `line` that shows the text is
+ * selected. Without such a line, the button itself shows the text. */
+export function copies(button, text, line) {
+  const words = button.textContent;
+  button.setAttribute("aria-live", "polite");
   button.addEventListener("click", async () => {
-    button.textContent = await copied(text, line);
-    setTimeout(() => { button.textContent = "Copy"; }, 1800);
+    const done = await copied(text, line);
+    button.textContent = done ? "Copied ✓" : line ? "Selected" : text;
+    if (done || line) setTimeout(() => { button.textContent = words; }, 1800);
   });
-  return el("div", { class: slim ? "command slim" : "command" }, line, button);
 }
 
 export function save(name, text, type = "application/json") {

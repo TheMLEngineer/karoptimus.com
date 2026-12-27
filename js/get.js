@@ -1,11 +1,15 @@
 // The place to get the app: one choice for each system, this one first, and buttons that copy. Without this script all
 // systems stand below each other.
 import { machine_of_this_page } from "./check.js";
-import { command, el } from "./show.js";
+import { copies, el, put } from "./show.js";
 
 const tabs = document.getElementById("tabs"), panels = [...document.querySelectorAll(".panel[data-system]")];
-const lines = root => root.querySelectorAll(".command").forEach(block =>
-  block.replaceWith(command(block.querySelector("code").textContent.trim(), block.classList.contains("slim"))));
+const lines = root => root.querySelectorAll(".command").forEach(block => {
+  const button = el("button", { type: "button" }, "Copy"), line = block.querySelector("pre");
+  block.querySelector("button")?.remove();
+  copies(button, line.textContent.trim(), line);
+  put(block, button);
+});
 
 function choose(place, focus = false) {
   panels.forEach((panel, at) => { panel.hidden = at !== place; });
@@ -30,7 +34,7 @@ panels.forEach((panel, place) => {
   const tab = el("button", { type: "button", role: "tab", id: `tab-${panel.id}`, "aria-controls": panel.id }, system,
     state && el("small", {}, state));
   tab.addEventListener("click", () => choose(place));
-  tabs.append(tab);
+  put(tabs, tab);
   panel.setAttribute("role", "tabpanel");
   panel.setAttribute("aria-labelledby", tab.id);
 });
@@ -45,3 +49,8 @@ const { os } = machine_of_this_page();
 choose(Math.max(0, panels.findIndex(panel => panel.dataset.system === os)));
 tabs.hidden = false;
 lines(document);
+
+// For somebody who stands in front of a seller's laptop: the address of this page, ready to be sent there.
+const link = document.getElementById("copy-link");
+copies(link, document.querySelector('link[rel="canonical"]').href);
+link.hidden = false;

@@ -15,17 +15,23 @@
 <meta property="og:title" content="KarOptimus: test your machine before you trust its AI">
 <meta property="og:description" content="Six real hardware tests in your browser, 71 in the app, and an offline AI that explains the result. Nothing is uploaded.">
 <meta property="og:url" content="https://karoptimus.com/">
-<meta property="og:image" content="https://karoptimus.com/KarOptimus-flow-chart.png">
-<meta property="og:image:alt" content="Flow chart of KarOptimus, from choosing a test to the finished report">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://karoptimus.com/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KarOptimus. Test your machine. Before you trust its AI. 71 tests, 4/4 fault-verified, private offline AI, for Linux, Windows and macOS">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KarOptimus: test your machine before you trust its AI">
 <meta name="twitter:description" content="Six real hardware tests in your browser, 71 in the app, and an offline AI that explains the result. Nothing is uploaded.">
-<meta name="twitter:image" content="https://karoptimus.com/KarOptimus-flow-chart.png">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="twitter:image" content="https://karoptimus.com/og-card.png">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="./css/site.css">
 <script type="module" src="./js/check-page.js"></script>
 <script type="module" src="./js/matrix.js"></script>
 <script type="module" src="./js/get.js"></script>
+<script type="module" src="./js/karo.js"></script>
+<script type="module" src="./js/chip.js"></script>
 <script type="module" src="./js/viewer.js"></script>
 </head>
 <body>
@@ -43,20 +49,28 @@
 
 <section class="hero">
   <p class="product">KarOptimus</p>
-  <h1>Test your machine. Before you Trust its AI.</h1>
+  <h1>Test your machine. Before you trust its AI.</h1>
   <p class="lead">In 30 seconds you know whether this device calculates accurately and stays fast when it's warm. One tap, and it starts.</p>
   <div class="actions">
     <button class="pill large start" id="start" type="button" disabled>Test My Machine</button>
     <a class="more" href="./sample-report.html">See a real RTX 4090 report</a>
   </div>
   <ul class="promises">
-    <li>Runs in your browser</li><li>Nothing uploaded</li><li>No account</li><li>Free for personal use</li>
+    <li>Runs in your browser</li> <li>Nothing uploaded</li> <li>No account</li> <li>Free for personal use</li>
   </ul>
   <noscript><p class="fine">This check needs JavaScript. The app further down doesn't need a browser.</p></noscript>
 </section>
 
 <section class="stage" id="check" tabindex="-1" aria-label="The check of this device">
   <p class="notice" id="notice" role="status" hidden></p>
+  <div class="module" id="ready">
+    <ol class="steps" aria-label="What happens in these 30 seconds">
+      <li><span>Testing our own alarm</span> <span class="got">3 planted faults</span></li>
+      <li><span>Checking calculation accuracy</span> <span class="got">every single result</span></li>
+      <li><span>Measuring graphics &amp; memory speed</span> <span class="got">in GB/s</span></li>
+      <li><span>Checking heat stability</span> <span class="got">20 s of full work</span></li>
+    </ol>
+  </div>
   <div class="module" id="module" hidden>
     <div class="busy" id="live" hidden>
       <ol class="steps" id="steps"></ol>
@@ -70,7 +84,7 @@
         </svg>
         <figcaption class="fine"><span id="curve-title"></span> <span id="curve-now"></span></figcaption>
       </figure>
-      <div class="clock"><span id="clock">0 s</span><button class="pill quiet" id="stop" type="button">Cancel</button></div>
+      <div class="clock"><span id="clock">0 s</span> <button class="pill quiet" id="stop" type="button">Cancel</button></div>
     </div>
     <div class="done" id="report" tabindex="-1" hidden>
       <div id="verdict"></div>
@@ -84,7 +98,7 @@
         <ul class="faults" id="faults"></ul>
         <h3>The six tests</h3>
         <div class="scroll"><table class="tests stack">
-          <thead><tr><th scope="col">Test</th><th scope="col">Verdict</th><th scope="col">Result</th></tr></thead>
+          <thead><tr><th scope="col">Test</th> <th scope="col">Verdict</th> <th scope="col">Result</th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
         <p class="fine" id="machine"></p>
@@ -98,107 +112,6 @@
       <button class="pill quiet start" id="again" type="button">Run the check again</button>
     </div>
   </div>
-  <figure class="die" id="die">
-<!-- die -->
-<svg viewBox="0 0 1080 560" role="img" aria-label="A chip with 71 fields, one for each test. One field breaks and is caught.">
-<defs><linearGradient id="light"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="960" y2="560"><stop offset="0" stop-color="#6b6b72"/><stop offset="0.45" stop-color="#3a3a3f"/><stop offset="1" stop-color="#1b1b1e"/></linearGradient></defs>
-<rect class="package" x="1" y="1" width="1078" height="558" rx="26"/>
-<rect class="block" x="30.0" y="30.0" width="297.7" height="157.3" rx="10"/><text x="42.0" y="53.0">AI answers</text>
-<rect id="cell-AI-01" class="cell" fill="url(#metal)" x="38.0" y="64.0" width="89.9" height="54.7" rx="5"><title>AI-01 The forecast (calibrated roofline)</title></rect>
-<rect class="cell" fill="url(#metal)" x="133.9" y="64.0" width="89.9" height="54.7" rx="5"><title>AI-02 temp=0 determinism</title></rect>
-<rect class="cell" fill="url(#metal)" x="229.8" y="64.0" width="89.9" height="54.7" rx="5"><title>AI-03 The right answer</title></rect>
-<rect class="cell" fill="url(#metal)" x="38.0" y="124.7" width="65.9" height="54.7" rx="5"><title>AI-04 Fresh starts, TTFT</title></rect>
-<rect class="cell" fill="url(#metal)" x="109.9" y="124.7" width="65.9" height="54.7" rx="5"><title>AI-05 Long chat (KV-cache)</title></rect>
-<rect class="cell" fill="url(#metal)" x="181.8" y="124.7" width="65.9" height="54.7" rx="5"><title>AI-06 ITL, the longest pause</title></rect>
-<rect class="cell" fill="url(#metal)" x="253.7" y="124.7" width="65.9" height="54.7" rx="5"><title>AI-07 Four people at once</title></rect>
-<rect class="block" x="341.7" y="30.0" width="255.1" height="157.3" rx="10"/><text x="353.7" y="53.0">Processor</text>
-<rect class="cell" fill="url(#metal)" x="349.7" y="64.0" width="75.7" height="54.7" rx="5"><title>CPU-01 Same sum on every core</title></rect>
-<rect id="cell-CPU-02" class="cell" fill="url(#metal)" x="431.4" y="64.0" width="75.7" height="54.7" rx="5"><title>CPU-02 The AI circuit, checked exactly</title></rect>
-<rect class="cell" fill="url(#metal)" x="513.1" y="64.0" width="75.7" height="54.7" rx="5"><title>CPU-03 Hand-over between cores</title></rect>
-<rect class="cell" fill="url(#metal)" x="349.7" y="124.7" width="75.7" height="54.7" rx="5"><title>CPU-04 The true clock</title></rect>
-<rect class="cell" fill="url(#metal)" x="431.4" y="124.7" width="75.7" height="54.7" rx="5"><title>CPU-05 The weakest core</title></rect>
-<rect class="cell" fill="url(#metal)" x="513.1" y="124.7" width="75.7" height="54.7" rx="5"><title>CPU-06 Stop and go</title></rect>
-<rect class="block" x="610.8" y="30.0" width="212.6" height="157.3" rx="10"/><text x="622.8" y="53.0">Graphics compute</text>
-<rect id="cell-GPU-01" class="cell fault" fill="url(#metal)" x="618.8" y="64.0" width="95.3" height="54.7" rx="5"><title>GPU-01 Checked GEMM</title></rect>
-<rect class="cell" fill="url(#metal)" x="720.1" y="64.0" width="95.3" height="54.7" rx="5"><title>GPU-02 FP16 GEMM</title></rect>
-<rect class="cell" fill="url(#metal)" x="618.8" y="124.7" width="61.5" height="54.7" rx="5"><title>GPU-03 Curves</title></rect>
-<rect class="cell" fill="url(#metal)" x="686.3" y="124.7" width="61.5" height="54.7" rx="5"><title>GPU-04 Pulses</title></rect>
-<rect class="cell" fill="url(#metal)" x="753.9" y="124.7" width="61.5" height="54.7" rx="5"><title>GPU-05 The engine&#x27;s own exam</title></rect>
-<rect class="block" x="837.4" y="30.0" width="212.6" height="157.3" rx="10"/><text x="849.4" y="53.0">Graphics memory</text>
-<rect class="cell" fill="url(#metal)" x="845.4" y="64.0" width="95.3" height="54.7" rx="5"><title>VRAM-01 Room</title></rect>
-<rect class="cell" fill="url(#metal)" x="946.7" y="64.0" width="95.3" height="54.7" rx="5"><title>VRAM-02 Write, read, compare</title></rect>
-<rect class="cell" fill="url(#metal)" x="845.4" y="124.7" width="61.5" height="54.7" rx="5"><title>VRAM-03 Long hold</title></rect>
-<rect id="cell-VRAM-04" class="cell" fill="url(#metal)" x="912.9" y="124.7" width="61.5" height="54.7" rx="5"><title>VRAM-04 Device-to-device bandwidth</title></rect>
-<rect class="cell" fill="url(#metal)" x="980.5" y="124.7" width="61.5" height="54.7" rx="5"><title>VRAM-05 The cliff</title></rect>
-<rect class="block" x="30.0" y="201.3" width="212.6" height="157.3" rx="10"/><text x="42.0" y="224.3">Memory</text>
-<rect id="cell-RAM-01" class="cell" fill="url(#metal)" x="38.0" y="235.3" width="95.3" height="54.7" rx="5"><title>RAM-01 Write, read, compare</title></rect>
-<rect class="cell" fill="url(#metal)" x="139.3" y="235.3" width="95.3" height="54.7" rx="5"><title>RAM-02 Long hold</title></rect>
-<rect class="cell" fill="url(#metal)" x="38.0" y="296.0" width="61.5" height="54.7" rx="5"><title>RAM-03 Rush hour</title></rect>
-<rect class="cell" fill="url(#metal)" x="105.5" y="296.0" width="61.5" height="54.7" rx="5"><title>RAM-04 STREAM Copy bandwidth</title></rect>
-<rect class="cell" fill="url(#metal)" x="173.1" y="296.0" width="61.5" height="54.7" rx="5"><title>RAM-05 Room</title></rect>
-<rect class="block" x="256.6" y="201.3" width="255.1" height="157.3" rx="10"/><text x="268.6" y="224.3">SSD</text>
-<rect class="cell" fill="url(#metal)" x="264.6" y="235.3" width="75.7" height="54.7" rx="5"><title>SSD-01 SMART health record, before any write</title></rect>
-<rect class="cell" fill="url(#metal)" x="346.3" y="235.3" width="75.7" height="54.7" rx="5"><title>SSD-02 Are your models intact?</title></rect>
-<rect class="cell" fill="url(#metal)" x="428.0" y="235.3" width="75.7" height="54.7" rx="5"><title>SSD-03 Write, read back, compare</title></rect>
-<rect class="cell" fill="url(#metal)" x="264.6" y="296.0" width="75.7" height="54.7" rx="5"><title>SSD-04 Loading speed</title></rect>
-<rect class="cell" fill="url(#metal)" x="346.3" y="296.0" width="75.7" height="54.7" rx="5"><title>SSD-05 QD32 random reads, P99</title></rect>
-<rect class="cell" fill="url(#metal)" x="428.0" y="296.0" width="75.7" height="54.7" rx="5"><title>SSD-06 After the fast lane (on request)</title></rect>
-<rect class="block" x="525.7" y="201.3" width="255.1" height="157.3" rx="10"/><text x="537.7" y="224.3">System and drivers</text>
-<rect class="cell" fill="url(#metal)" x="533.7" y="235.3" width="75.7" height="54.7" rx="5"><title>SYS-01 The right chip, and all of it</title></rect>
-<rect class="cell" fill="url(#metal)" x="615.4" y="235.3" width="75.7" height="54.7" rx="5"><title>SYS-02 Past crashes</title></rect>
-<rect class="cell" fill="url(#metal)" x="697.2" y="235.3" width="75.7" height="54.7" rx="5"><title>SYS-03 New errors</title></rect>
-<rect class="cell" fill="url(#metal)" x="533.7" y="296.0" width="75.7" height="54.7" rx="5"><title>SYS-04 Driver restarts</title></rect>
-<rect class="cell" fill="url(#metal)" x="615.4" y="296.0" width="75.7" height="54.7" rx="5"><title>SYS-05 After sleep and restart</title></rect>
-<rect class="cell" fill="url(#metal)" x="697.2" y="296.0" width="75.7" height="54.7" rx="5"><title>SYS-06 What changed, and clock skew</title></rect>
-<rect class="block" x="794.9" y="201.3" width="255.1" height="157.3" rx="10"/><text x="806.9" y="224.3">Cooling</text>
-<rect id="cell-COOL-01" class="cell" fill="url(#metal)" x="802.9" y="235.3" width="75.7" height="54.7" rx="5"><title>COOL-01 Speed when hot</title></rect>
-<rect class="cell" fill="url(#metal)" x="884.6" y="235.3" width="75.7" height="54.7" rx="5"><title>COOL-02 Levels off</title></rect>
-<rect class="cell" fill="url(#metal)" x="966.3" y="235.3" width="75.7" height="54.7" rx="5"><title>COOL-03 Brakes</title></rect>
-<rect class="cell" fill="url(#metal)" x="802.9" y="296.0" width="75.7" height="54.7" rx="5"><title>COOL-04 Degrees per watt</title></rect>
-<rect class="cell" fill="url(#metal)" x="884.6" y="296.0" width="75.7" height="54.7" rx="5"><title>COOL-05 Hidden hot spot</title></rect>
-<rect class="cell" fill="url(#metal)" x="966.3" y="296.0" width="75.7" height="54.7" rx="5"><title>COOL-06 Fans</title></rect>
-<rect class="block" x="30.0" y="372.7" width="192.8" height="157.3" rx="10"/><text x="42.0" y="395.7">Links</text>
-<rect class="cell" fill="url(#metal)" x="38.0" y="406.7" width="85.4" height="54.7" rx="5"><title>PCIE-01 Width and generation under load</title></rect>
-<rect class="cell" fill="url(#metal)" x="129.4" y="406.7" width="85.4" height="54.7" rx="5"><title>PCIE-02 Round trip</title></rect>
-<rect class="cell" fill="url(#metal)" x="38.0" y="467.3" width="54.9" height="54.7" rx="5"><title>PCIE-03 H2D / D2H bandwidth</title></rect>
-<rect class="cell" fill="url(#metal)" x="98.9" y="467.3" width="54.9" height="54.7" rx="5"><title>PCIE-04 Quiet repairs</title></rect>
-<rect class="cell" fill="url(#metal)" x="159.9" y="467.3" width="54.9" height="54.7" rx="5"><title>PCIE-05 Drive to card</title></rect>
-<rect class="block" x="236.8" y="372.7" width="192.8" height="157.3" rx="10"/><text x="248.8" y="395.7">Network</text>
-<rect class="cell" fill="url(#metal)" x="244.8" y="406.7" width="85.4" height="54.7" rx="5"><title>NIC-01 The right file</title></rect>
-<rect class="cell" fill="url(#metal)" x="336.2" y="406.7" width="85.4" height="54.7" rx="5"><title>NIC-02 Cut and resume, throughput</title></rect>
-<rect class="cell" fill="url(#metal)" x="244.8" y="467.3" width="54.9" height="54.7" rx="5"><title>NIC-03 Loss and P99 jitter</title></rect>
-<rect class="cell" fill="url(#metal)" x="305.7" y="467.3" width="54.9" height="54.7" rx="5"><title>NIC-04 Door closed</title></rect>
-<rect class="cell" fill="url(#metal)" x="366.7" y="467.3" width="54.9" height="54.7" rx="5"><title>NIC-05 Nothing leaves</title></rect>
-<rect class="block" x="443.6" y="372.7" width="192.8" height="157.3" rx="10"/><text x="455.6" y="395.7">Training</text>
-<rect class="cell" fill="url(#metal)" x="451.6" y="406.7" width="85.4" height="54.7" rx="5"><title>TRAIN-01 Twins, one of them interrupted</title></rect>
-<rect class="cell" fill="url(#metal)" x="543.0" y="406.7" width="85.4" height="54.7" rx="5"><title>TRAIN-02 Full house</title></rect>
-<rect class="cell" fill="url(#metal)" x="451.6" y="467.3" width="54.9" height="54.7" rx="5"><title>TRAIN-03 The long haul, NaN and loss</title></rect>
-<rect class="cell" fill="url(#metal)" x="512.5" y="467.3" width="54.9" height="54.7" rx="5"><title>TRAIN-04 Mixed-precision gradient drift</title></rect>
-<rect class="cell" fill="url(#metal)" x="573.5" y="467.3" width="54.9" height="54.7" rx="5"><title>TRAIN-05 Input pipeline starvation</title></rect>
-<rect class="block" x="650.4" y="372.7" width="192.8" height="157.3" rx="10"/><text x="662.4" y="395.7">Power and battery</text>
-<rect class="cell" fill="url(#metal)" x="658.4" y="406.7" width="85.4" height="54.7" rx="5"><title>PWR-01 Source and mode</title></rect>
-<rect class="cell" fill="url(#metal)" x="749.8" y="406.7" width="85.4" height="54.7" rx="5"><title>PWR-02 Charger keeps up</title></rect>
-<rect class="cell" fill="url(#metal)" x="658.4" y="467.3" width="54.9" height="54.7" rx="5"><title>PWR-03 Load jumps</title></rect>
-<rect class="cell" fill="url(#metal)" x="719.3" y="467.3" width="54.9" height="54.7" rx="5"><title>PWR-04 Battery wear</title></rect>
-<rect class="cell" fill="url(#metal)" x="780.3" y="467.3" width="54.9" height="54.7" rx="5"><title>PWR-05 Plug pulled (by hand)</title></rect>
-<rect class="block" x="857.2" y="372.7" width="192.8" height="157.3" rx="10"/><text x="869.2" y="395.7">Everything at once</text>
-<rect class="cell" fill="url(#metal)" x="865.2" y="406.7" width="85.4" height="54.7" rx="5"><title>MIX-01 All right, all together</title></rect>
-<rect class="cell" fill="url(#metal)" x="956.6" y="406.7" width="85.4" height="54.7" rx="5"><title>MIX-02 Shared use</title></rect>
-<rect class="cell" fill="url(#metal)" x="865.2" y="467.3" width="54.9" height="54.7" rx="5"><title>MIX-03 Back down</title></rect>
-<rect class="cell" fill="url(#metal)" x="926.1" y="467.3" width="54.9" height="54.7" rx="5"><title>MIX-04 Still alive</title></rect>
-<rect class="cell" fill="url(#metal)" x="987.1" y="467.3" width="54.9" height="54.7" rx="5"><title>MIX-05 Night shift (L4 burn-in)</title></rect>
-<rect class="sweep" width="400" height="560" fill="url(#light)"/>
-<rect class="ring" x="618.8" y="64.0" width="95.3" height="54.7" rx="5"/>
-</svg>
-<!-- end die -->
-    <figcaption id="die-told" aria-live="polite">71 tests, drawn as the floor plan of a chip. Each one has to catch a fault that it planted itself before it may judge your machine.</figcaption>
-  </figure>
-  <details class="drawer own">
-    <summary>Open a report that you already have</summary>
-    <p class="fine"><label for="file">Choose web_report.json from this check, or report.json out of a bundle of the app. It's read on this page and goes nowhere.</label></p>
-    <input type="file" id="file" accept=".json,application/json">
-    <div id="own" aria-live="polite"></div>
-  </details>
 </section>
 
 <section class="chapter" id="value" aria-labelledby="value-title">
@@ -207,7 +120,10 @@
     <article class="card">
       <h3>Buying a used laptop or GPU?</h3>
       <p>Open this page on the seller's machine before you pay. In 30 seconds you know whether it calculates correctly and stays fast under load. The app goes on to test nearly all of the graphics memory.</p>
-      <button class="more start" type="button" disabled>Check it now</button>
+      <div class="actions left">
+        <button class="more start" type="button" disabled>Check it now</button>
+        <button class="copy" id="copy-link" type="button" hidden>Copy link for another PC</button>
+      </div>
     </article>
     <article class="card">
       <h3>Why is it slow today?</h3>
@@ -215,11 +131,38 @@
       <a class="more" href="#get">Get Pulse with the app</a>
     </article>
     <article class="card">
-      <h3>Private AI, ₹0 forever.</h3>
+      <h3>Private AI. Free forever.</h3>
       <p>Karo explains your report in plain words and runs on your own device. No account and no subscription. It works without internet, and one of our tests watches that it calls nobody.</p>
       <a class="more" href="#get">Get Karo with the app</a>
     </article>
   </div>
+  <div class="voice" id="karo">
+    <div>
+      <h3>One note. Three voices.</h3>
+      <p>A real RTX 4090 laptop got this note about heat. Karo explained it right there, once in each voice. The facts stay the same.</p>
+      <dl class="facts">
+        <dt>COOL-03, brakes</dt> <dd class="status NOTE">Note</dd>
+        <dt>Processor at its hottest</dt> <dd>98 °C</dd>
+        <dt>Left to its limit</dt> <dd>2 °C</dd>
+        <dt>Karo to the outside</dt> <dd>0 connections</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="tabs" id="karo-tones" role="group" aria-label="Karo's voice" hidden>
+        <button type="button" data-tone="calm" aria-pressed="true">Calm</button>
+        <button type="button" data-tone="direct" aria-pressed="false">Direct</button>
+        <button type="button" data-tone="coach" aria-pressed="false">Coach</button>
+      </div>
+      <p class="asked">My processor reached 98 °C, 2 °C below its limit. Should I worry?</p>
+      <div class="said" id="karo-said" aria-live="polite">
+        <p data-tone="calm" class="now">The processor hit 98°C, which is 2°C below its limit … That’s not a problem, but it’s close, like a car engine warming up in traffic. The note on COOL-03 means the system slowed down slightly due to heat, which is common in thin laptops. You can help by cleaning vents and using a performance profile that’s less demanding. …</p>
+        <p data-tone="direct">98 °C, cause: thermal throttling detected in COOL-03 (brakes), margin_c 2.0 °C. Next step: improve airflow, clean vents, adjust performance profile. …</p>
+        <p data-tone="coach">Imagine a bicycle in a quiet garden, pedaling steadily … the gears shift slightly when the road gets steep … That shift is like the processor slowing down when it feels the heat, not because it’s broken, but because it’s protecting itself. … The first step: open the vents, let air flow through, and check if the workload is still heavy.</p>
+      </div>
+      <p class="fine">Karo's own words, shortened at each “…”. <a href="https://github.com/TheMLEngineer/karoptimus/blob/main/docs/case-studies.md#5-one-note-in-three-voices-december-27-2026">Read the whole answers</a></p>
+    </div>
+  </div>
+  <!-- end karo -->
 </section>
 
 <section class="chapter" id="how" aria-labelledby="how-title">
@@ -236,9 +179,9 @@
     <div class="cells" id="cells" role="group" aria-label="The product, 8 rows and 8 columns. Arrow keys move, Enter flips a bit."></div>
   </div>
   <ol class="pillars">
-    <li><span class="count">01</span><h3>Prove the alarm first</h3><p>Every test plants a fault of its own. If it misses that fault, it gives no verdict.</p></li>
-    <li><span class="count">02</span><h3>Measure every layer</h3><p>Processor, memory, graphics card, drive, cooling, and the AI on top of them. What can't be measured says so and never counts as OK.</p></li>
-    <li><span class="count">03</span><h3>Replay every byte</h3><p>A run becomes one file. Anybody can judge it again on another system, and one changed bit is refused.</p></li>
+    <li><span class="count">01</span> <h3>Prove the alarm first</h3> <p>Every test plants a fault of its own. If it misses that fault, it gives no verdict.</p></li>
+    <li><span class="count">02</span> <h3>Measure every layer</h3> <p>Processor, memory, graphics card, drive, cooling, and the AI on top of them. What can't be measured says so and never counts as OK.</p></li>
+    <li><span class="count">03</span> <h3>Replay every byte</h3> <p>A run becomes one file. Anybody can judge it again on another system, and one changed bit is refused.</p></li>
   </ol>
 </section>
 
@@ -263,16 +206,16 @@
     <article class="tile wide">
       <h3>6× slower when an AI spills out of graphics memory</h3>
       <dl class="bars">
-        <dt>All layers on the card</dt><dd><i class="w100"></i>497 tok/s</dd>
-        <dt>A fifth of them outside</dt><dd><i class="w41"></i>202</dd>
-        <dt>All of them outside</dt><dd><i class="w17"></i>83</dd>
+        <dt>All layers on the card<span class="hush"> — </span></dt> <dd><i class="w100"></i>497 tok/s</dd>
+        <dt>A fifth of them outside<span class="hush"> — </span></dt> <dd><i class="w41"></i>202 tok/s</dd>
+        <dt>All of them outside<span class="hush"> — </span></dt> <dd><i class="w17"></i>83 tok/s</dd>
       </dl>
       <p>The same small model, and no error message. KarOptimus says beforehand what fits.</p>
     </article>
     <article class="tile half">
       <p class="big">0 connections</p>
       <h3>from Karo to the outside</h3>
-      <p>346 looks at the system's own list during one conversation. A planted connection was caught first. <span class="id">NIC-05</span></p>
+      <p>346 looks at the system's own list of connections during one run, one every 50 ms. A planted connection was caught first. <span class="id">NIC-05</span></p>
     </article>
     <article class="tile half">
       <p class="big">3 OSes, 1 hash</p>
@@ -281,6 +224,108 @@
     </article>
   </div>
   <p class="note">All silicon was measured on one RTX 4090 laptop. Windows and macOS ran on GitHub's virtual machines. The marks count as proposals until ten machines have confirmed them. <a href="https://github.com/TheMLEngineer/karoptimus/blob/main/docs/case-studies.md">Read how each number came about</a></p>
+  <figure class="die" id="die" aria-labelledby="die-title">
+    <header>
+      <h3 id="die-title">71 tests, drawn as the floor plan of a chip.</h3>
+      <p>Each one has to catch a fault that it planted itself before it may judge your machine.</p>
+    </header>
+<!-- die -->
+<svg viewBox="0 0 1080 560" preserveAspectRatio="none" role="img" aria-label="A chip with 71 fields, one for each test. One field breaks and is caught.">
+<defs><linearGradient id="light"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="960" y2="560"><stop offset="0" stop-color="#6b6b72"/><stop offset="0.45" stop-color="#3a3a3f"/><stop offset="1" stop-color="#1b1b1e"/></linearGradient></defs>
+<rect class="package" x="1" y="1" width="1078" height="558" rx="26"/>
+<rect class="block" x="30.0" y="30.0" width="297.7" height="157.3" rx="10"/><text x="42.0" y="53.0">AI answers</text>
+<rect id="cell-AI-01" class="cell" fill="url(#metal)" data-part="AI answers" x="38.0" y="64.0" width="89.9" height="54.7" rx="5"><title>AI-01 The forecast (calibrated roofline)</title> <desc>The AI writes slower than this machine's own numbers allow.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="AI answers" x="133.9" y="64.0" width="89.9" height="54.7" rx="5"><title>AI-02 temp=0 determinism</title> <desc>The same question got different answers although chance was switched off.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="AI answers" x="229.8" y="64.0" width="89.9" height="54.7" rx="5"><title>AI-03 The right answer</title> <desc>The model on this machine rates words differently than its reference does.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="AI answers" x="38.0" y="124.7" width="65.9" height="54.7" rx="5"><title>AI-04 Fresh starts, TTFT</title> <desc>New chats start slowly, or a closed AI doesn't give all its memory back.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="AI answers" x="109.9" y="124.7" width="65.9" height="54.7" rx="5"><title>AI-05 Long chat (KV-cache)</title> <desc>A long chat gets slower than the forecast, or it no longer fits on the card.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="AI answers" x="181.8" y="124.7" width="65.9" height="54.7" rx="5"><title>AI-06 ITL, the longest pause</title> <desc>The AI stopped for more than a second in the middle of an answer.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="AI answers" x="253.7" y="124.7" width="65.9" height="54.7" rx="5"><title>AI-07 Four people at once</title> <desc>Not all of four people who asked at once got their full answer.</desc></rect>
+<rect class="block" x="341.7" y="30.0" width="255.1" height="157.3" rx="10"/><text x="353.7" y="53.0">Processor</text>
+<rect class="cell" fill="url(#metal)" data-part="Processor" x="349.7" y="64.0" width="75.7" height="54.7" rx="5"><title>CPU-01 Same sum on every core</title> <desc>At least one core gave a wrong sum.</desc></rect>
+<rect id="cell-CPU-02" class="cell" fill="url(#metal)" data-part="Processor" x="431.4" y="64.0" width="75.7" height="54.7" rx="5"><title>CPU-02 The AI circuit, checked exactly</title> <desc>The part of the processor that does the sums of an AI calculated wrongly.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Processor" x="513.1" y="64.0" width="75.7" height="54.7" rx="5"><title>CPU-03 Hand-over between cores</title> <desc>Data changed while one core handed it to another.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Processor" x="349.7" y="124.7" width="75.7" height="54.7" rx="5"><title>CPU-04 The true clock</title> <desc>The cores work slower than they should.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Processor" x="431.4" y="124.7" width="75.7" height="54.7" rx="5"><title>CPU-05 The weakest core</title> <desc>One core is clearly slower than the others of its kind.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Processor" x="513.1" y="124.7" width="75.7" height="54.7" rx="5"><title>CPU-06 Stop and go</title> <desc>Sums came out wrong when the load jumped up and down.</desc></rect>
+<rect class="block" x="610.8" y="30.0" width="212.6" height="157.3" rx="10"/><text x="622.8" y="53.0">Graphics compute</text>
+<rect id="cell-GPU-01" class="cell fault" fill="url(#metal)" data-part="Graphics compute" x="618.8" y="64.0" width="95.3" height="54.7" rx="5"><title>GPU-01 Checked GEMM</title> <desc>The graphics card gave a wrong product.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Graphics compute" x="720.1" y="64.0" width="95.3" height="54.7" rx="5"><title>GPU-02 FP16 GEMM</title> <desc>The 16-bit sums of the card were wrong, and most AI models use exactly these.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Graphics compute" x="618.8" y="124.7" width="61.5" height="54.7" rx="5"><title>GPU-03 Curves</title> <desc>The card calculates curves such as exp less exactly than its standard demands, or gives no number at all.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Graphics compute" x="686.3" y="124.7" width="61.5" height="54.7" rx="5"><title>GPU-04 Pulses</title> <desc>The card calculated wrongly or restarted its driver when the load came in bursts.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Graphics compute" x="753.9" y="124.7" width="61.5" height="54.7" rx="5"><title>GPU-05 The engine's own exam</title> <desc>Some building blocks of the AI engine give other results on the card than on the processor.</desc></rect>
+<rect class="block" x="837.4" y="30.0" width="212.6" height="157.3" rx="10"/><text x="849.4" y="53.0">Graphics memory</text>
+<rect class="cell" fill="url(#metal)" data-part="Graphics memory" x="845.4" y="64.0" width="95.3" height="54.7" rx="5"><title>VRAM-01 Room</title> <desc>The model doesn't fit into the free memory of the card.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Graphics memory" x="946.7" y="64.0" width="95.3" height="54.7" rx="5"><title>VRAM-02 Write, read, compare</title> <desc>The memory of the card gave back something else than was written.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Graphics memory" x="845.4" y="124.7" width="61.5" height="54.7" rx="5"><title>VRAM-03 Long hold</title> <desc>The memory of the card forgot bits while it waited and was warm.</desc></rect>
+<rect id="cell-VRAM-04" class="cell" fill="url(#metal)" data-part="Graphics memory" x="912.9" y="124.7" width="61.5" height="54.7" rx="5"><title>VRAM-04 Device-to-device bandwidth</title> <desc>The memory of the card is slower than it should be.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Graphics memory" x="980.5" y="124.7" width="61.5" height="54.7" rx="5"><title>VRAM-05 The cliff</title> <desc>The card slowed down before its memory was full.</desc></rect>
+<rect class="block" x="30.0" y="201.3" width="212.6" height="157.3" rx="10"/><text x="42.0" y="224.3">Memory</text>
+<rect id="cell-RAM-01" class="cell" fill="url(#metal)" data-part="Memory" x="38.0" y="235.3" width="95.3" height="54.7" rx="5"><title>RAM-01 Write, read, compare</title> <desc>The main memory gave back something else than was written.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Memory" x="139.3" y="235.3" width="95.3" height="54.7" rx="5"><title>RAM-02 Long hold</title> <desc>The memory forgot bits while it waited and was warm.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Memory" x="38.0" y="296.0" width="61.5" height="54.7" rx="5"><title>RAM-03 Rush hour</title> <desc>Bits changed while many programs used the memory at once.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Memory" x="105.5" y="296.0" width="61.5" height="54.7" rx="5"><title>RAM-04 STREAM Copy bandwidth</title> <desc>The main memory is slower than its rating.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Memory" x="173.1" y="296.0" width="61.5" height="54.7" rx="5"><title>RAM-05 Room</title> <desc>There's too little free memory, so the system moved data to the drive.</desc></rect>
+<rect class="block" x="256.6" y="201.3" width="255.1" height="157.3" rx="10"/><text x="268.6" y="224.3">SSD</text>
+<rect class="cell" fill="url(#metal)" data-part="SSD" x="264.6" y="235.3" width="75.7" height="54.7" rx="5"><title>SSD-01 SMART health record, before any write</title> <desc>The drive itself reports damage or lost data (FAIL), or it has used up most of its life (NOTE).</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="SSD" x="346.3" y="235.3" width="75.7" height="54.7" rx="5"><title>SSD-02 Are your models intact?</title> <desc>A model file isn't what it was.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="SSD" x="428.0" y="235.3" width="75.7" height="54.7" rx="5"><title>SSD-03 Write, read back, compare</title> <desc>The drive gave back something else than was written.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="SSD" x="264.6" y="296.0" width="75.7" height="54.7" rx="5"><title>SSD-04 Loading speed</title> <desc>The drive reads slower than usual.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="SSD" x="346.3" y="296.0" width="75.7" height="54.7" rx="5"><title>SSD-05 QD32 random reads, P99</title> <desc>Some small reads took unusually long.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="SSD" x="428.0" y="296.0" width="75.7" height="54.7" rx="5"><title>SSD-06 After the fast lane (on request)</title> <desc>While writing for long, the speed never became steady in the space that was allowed.</desc></rect>
+<rect class="block" x="525.7" y="201.3" width="255.1" height="157.3" rx="10"/><text x="537.7" y="224.3">System and drivers</text>
+<rect class="cell" fill="url(#metal)" data-part="System and drivers" x="533.7" y="235.3" width="75.7" height="54.7" rx="5"><title>SYS-01 The right chip, and all of it</title> <desc>The AI doesn't run completely on the chip it should.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="System and drivers" x="615.4" y="235.3" width="75.7" height="54.7" rx="5"><title>SYS-02 Past crashes</title> <desc>The system wrote down crashes, sudden restarts or hardware errors in the last 30 days.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="System and drivers" x="697.2" y="235.3" width="75.7" height="54.7" rx="5"><title>SYS-03 New errors</title> <desc>The system reported new hardware errors during this run.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="System and drivers" x="533.7" y="296.0" width="75.7" height="54.7" rx="5"><title>SYS-04 Driver restarts</title> <desc>The graphics driver had to restart.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="System and drivers" x="615.4" y="296.0" width="75.7" height="54.7" rx="5"><title>SYS-05 After sleep and restart</title> <desc>After some of the last starts the machine wasn't as it is on its best days.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="System and drivers" x="697.2" y="296.0" width="75.7" height="54.7" rx="5"><title>SYS-06 What changed, and clock skew</title> <desc>Something changed since the last good run, such as a driver, or the clock of the system is wrong.</desc></rect>
+<rect class="block" x="794.9" y="201.3" width="255.1" height="157.3" rx="10"/><text x="806.9" y="224.3">Cooling</text>
+<rect id="cell-COOL-01" class="cell" fill="url(#metal)" data-part="Cooling" x="802.9" y="235.3" width="75.7" height="54.7" rx="5"><title>COOL-01 Speed when hot</title> <desc>After some minutes of heat the machine is clearly slower than when it was cold.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Cooling" x="884.6" y="235.3" width="75.7" height="54.7" rx="5"><title>COOL-02 Levels off</title> <desc>The temperature was still climbing, or a chip slowed itself down, when the heat test ended.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Cooling" x="966.3" y="235.3" width="75.7" height="54.7" rx="5"><title>COOL-03 Brakes</title> <desc>A chip slowed itself down.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Cooling" x="802.9" y="296.0" width="75.7" height="54.7" rx="5"><title>COOL-04 Degrees per watt</title> <desc>The chip gets hotter for each watt than it did on its best day.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Cooling" x="884.6" y="296.0" width="75.7" height="54.7" rx="5"><title>COOL-05 Hidden hot spot</title> <desc>The card slowed down for heat although its own sensor still had room.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Cooling" x="966.3" y="296.0" width="75.7" height="54.7" rx="5"><title>COOL-06 Fans</title> <desc>A fan did not speed up although its part was hot, and it wasn't near its top either.</desc></rect>
+<rect class="block" x="30.0" y="372.7" width="192.8" height="157.3" rx="10"/><text x="42.0" y="395.7">Links</text>
+<rect class="cell" fill="url(#metal)" data-part="Links" x="38.0" y="406.7" width="85.4" height="54.7" rx="5"><title>PCIE-01 Width and generation under load</title> <desc>The link to the card is narrower or older than both sides could do, even under load.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Links" x="129.4" y="406.7" width="85.4" height="54.7" rx="5"><title>PCIE-02 Round trip</title> <desc>Bits changed on the way to the card or back.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Links" x="38.0" y="467.3" width="54.9" height="54.7" rx="5"><title>PCIE-03 H2D / D2H bandwidth</title> <desc>Copies to or from the card are slower than the link allows.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Links" x="98.9" y="467.3" width="54.9" height="54.7" rx="5"><title>PCIE-04 Quiet repairs</title> <desc>The link had to repair errors (NOTE), or an error couldn't be repaired (FAIL).</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Links" x="159.9" y="467.3" width="54.9" height="54.7" rx="5"><title>PCIE-05 Drive to card</title> <desc>A file changed somewhere between the drive and the card.</desc></rect>
+<rect class="block" x="236.8" y="372.7" width="192.8" height="157.3" rx="10"/><text x="248.8" y="395.7">Network</text>
+<rect class="cell" fill="url(#metal)" data-part="Network" x="244.8" y="406.7" width="85.4" height="54.7" rx="5"><title>NIC-01 The right file</title> <desc>A download wasn't the right file.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Network" x="336.2" y="406.7" width="85.4" height="54.7" rx="5"><title>NIC-02 Cut and resume, throughput</title> <desc>A download that was interrupted didn't fit together again.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Network" x="244.8" y="467.3" width="54.9" height="54.7" rx="5"><title>NIC-03 Loss and P99 jitter</title> <desc>Some packets to your own router got lost.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Network" x="305.7" y="467.3" width="54.9" height="54.7" rx="5"><title>NIC-04 Door closed</title> <desc>An AI program on this machine listens to the whole network.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Network" x="366.7" y="467.3" width="54.9" height="54.7" rx="5"><title>NIC-05 Nothing leaves</title> <desc>A connection to the outside was open while the AI worked.</desc></rect>
+<rect class="block" x="443.6" y="372.7" width="192.8" height="157.3" rx="10"/><text x="455.6" y="395.7">Training</text>
+<rect class="cell" fill="url(#metal)" data-part="Training" x="451.6" y="406.7" width="85.4" height="54.7" rx="5"><title>TRAIN-01 Twins, one of them interrupted</title> <desc>Two equal trainings didn't end equally, or a training that was continued went another way.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Training" x="543.0" y="406.7" width="85.4" height="54.7" rx="5"><title>TRAIN-02 Full house</title> <desc>The training didn't fit into memory at the size that was calculated.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Training" x="451.6" y="467.3" width="54.9" height="54.7" rx="5"><title>TRAIN-03 The long haul, NaN and loss</title> <desc>During a longer training the memory grew, the speed fell, or numbers ran away.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Training" x="512.5" y="467.3" width="54.9" height="54.7" rx="5"><title>TRAIN-04 Mixed-precision gradient drift</title> <desc>The 16-bit way of training drifted away from the exact one.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Training" x="573.5" y="467.3" width="54.9" height="54.7" rx="5"><title>TRAIN-05 Input pipeline starvation</title> <desc>The training waited for its data.</desc></rect>
+<rect class="block" x="650.4" y="372.7" width="192.8" height="157.3" rx="10"/><text x="662.4" y="395.7">Power and battery</text>
+<rect class="cell" fill="url(#metal)" data-part="Power and battery" x="658.4" y="406.7" width="85.4" height="54.7" rx="5"><title>PWR-01 Source and mode</title> <desc>The laptop runs on battery, or a power saver is on.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Power and battery" x="749.8" y="406.7" width="85.4" height="54.7" rx="5"><title>PWR-02 Charger keeps up</title> <desc>The battery loses charge although the charger is plugged in.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Power and battery" x="658.4" y="467.3" width="54.9" height="54.7" rx="5"><title>PWR-03 Load jumps</title> <desc>Sums came out wrong, or the machine restarted, when both chips started to work at the same moment.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Power and battery" x="719.3" y="467.3" width="54.9" height="54.7" rx="5"><title>PWR-04 Battery wear</title> <desc>The battery holds clearly less than when it was new.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Power and battery" x="780.3" y="467.3" width="54.9" height="54.7" rx="5"><title>PWR-05 Plug pulled (by hand)</title> <desc>Sums came out wrong, or the machine restarted, when the charger was pulled.</desc></rect>
+<rect class="block" x="857.2" y="372.7" width="192.8" height="157.3" rx="10"/><text x="869.2" y="395.7">Everything at once</text>
+<rect class="cell" fill="url(#metal)" data-part="Everything at once" x="865.2" y="406.7" width="85.4" height="54.7" rx="5"><title>MIX-01 All right, all together</title> <desc>With everything running at once, at least one part calculated wrongly.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Everything at once" x="956.6" y="406.7" width="85.4" height="54.7" rx="5"><title>MIX-02 Shared use</title> <desc>While other programs worked, the AI changed its answers or paused for long.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Everything at once" x="865.2" y="467.3" width="54.9" height="54.7" rx="5"><title>MIX-03 Back down</title> <desc>After the heat the machine stayed slow (NOTE) or calculated wrongly (FAIL).</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Everything at once" x="926.1" y="467.3" width="54.9" height="54.7" rx="5"><title>MIX-04 Still alive</title> <desc>The run before this one didn't come to its end.</desc></rect>
+<rect class="cell" fill="url(#metal)" data-part="Everything at once" x="987.1" y="467.3" width="54.9" height="54.7" rx="5"><title>MIX-05 Night shift (L4 burn-in)</title> <desc>During the night at least one check found a wrong result.</desc></rect>
+<rect class="sweep" width="400" height="560" fill="url(#light)"/>
+<rect class="ring" x="618.8" y="64.0" width="95.3" height="54.7" rx="5"/>
+</svg>
+<!-- end die -->
+    <figcaption>
+      <p id="cell-told">Point at a field, or tap it, to read what its test would tell you.</p>
+      <p id="die-told" aria-live="polite"></p>
+    </figcaption>
+  </figure>
 </section>
 
 <section class="chapter" id="get" aria-labelledby="get-title">
@@ -292,41 +337,47 @@
     <div class="tabs" id="tabs" role="tablist" aria-label="Your system" hidden></div>
     <div class="panel" id="get-linux" data-system="Linux">
       <div class="offer">
-        <a class="pill large" href="https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-linux-x64.tar.gz">Download KarOptimus for Linux</a>
-        <p class="fine">One folder, nothing to install. For 64-bit PCs. Or run the quick check in a terminal:</p>
-        <div class="command slim"><pre><code>uvx --from "karoptimus[linux] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-1.0.1-py3-none-any.whl" karoptimus run --level l1</code></pre></div>
+        <a class="pill large" href="https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-linux-x64.tar.gz">Download KarOptimus for Linux</a>
+        <p class="fine">One folder, nothing to install. For 64-bit PCs. Karo's AI engine is inside. Its model, up to 2.5 GB, comes once, when you ask for it.</p>
+        <div class="command terminal"><details><summary>For engineers: run in terminal</summary> <pre><code>uvx --from "karoptimus[linux] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-1.0.2-py3-none-any.whl" karoptimus run --level l1</code></pre></details></div>
       </div>
-      <details><summary>The first start</summary><p>Unpack the file and start <code>karoptimus</code> in its folder. Nothing is installed, so deleting the folder removes the app.</p></details>
-      <details><summary>Compare the checksum</summary><p>Fetch the list next to your download, then compare:</p><div class="command"><pre><code>curl -LO https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/SHA256SUMS.txt</code></pre></div><div class="command"><pre><code>sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre></div></details>
-      <details><summary>For the terminal: uv, and the app as a Python package</summary><p>uv runs the line above. If you don't have it yet:</p><div class="command"><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre></div><p>This keeps the commands, the window and Karo's engine:</p><div class="command"><pre><code>uv tool install --index https://abetlen.github.io/llama-cpp-python/whl/vulkan "karoptimus[linux,gui,ai] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-1.0.1-py3-none-any.whl"</code></pre></div></details>
+      <details><summary>The first start</summary> <p>Unpack the file and start <code>karoptimus</code> in its folder. Nothing is installed, so deleting the folder removes the app.</p></details>
+      <details><summary>Compare the checksum</summary> <p>In the folder of your download. It has to say <strong>OK</strong>:</p> <div class="command"><pre><code>curl -LO https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/SHA256SUMS.txt &amp;&amp; sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre></div></details>
+      <details><summary>uv, and the app as a Python package</summary> <p>uv runs the line for engineers. If you don't have it yet:</p> <div class="command"><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre></div> <p>This keeps the commands, the window and Karo's engine:</p> <div class="command"><pre><code>uv tool install --index https://abetlen.github.io/llama-cpp-python/whl/vulkan "karoptimus[linux,gui,ai] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-1.0.2-py3-none-any.whl"</code></pre></div></details>
     </div>
     <div class="panel" id="get-windows" data-system="Windows">
       <div class="offer">
-        <a class="pill large" href="https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-windows-x64.zip">Download KarOptimus for Windows</a>
-        <p class="fine">One folder, nothing to install. For 64-bit PCs. Or run the quick check in a terminal:</p>
-        <div class="command slim"><pre><code>uvx --from "karoptimus[windows] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-1.0.1-py3-none-any.whl" karoptimus run --level l1</code></pre></div>
+        <a class="pill large" href="https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-windows-x64.zip">Download KarOptimus for Windows</a>
+        <p class="fine">One folder, nothing to install. For 64-bit PCs. Karo's AI engine is inside. Its model, up to 2.5 GB, comes once, when you ask for it.</p>
+        <div class="command terminal"><details><summary>For engineers: run in terminal</summary> <pre><code>uvx --from "karoptimus[windows] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-1.0.2-py3-none-any.whl" karoptimus run --level l1</code></pre></details></div>
       </div>
-      <details><summary>The first start</summary><p>Unpack the file and start <code>karoptimus.exe</code>. The app isn't signed yet, so Windows says once that it doesn't know the publisher. If the checksum is right, choose <strong>More info</strong> and <strong>Run anyway</strong>.</p></details>
-      <details><summary>Compare the checksum</summary><p>Compare this with the line in SHA256SUMS.txt:</p><div class="command"><pre><code>(Get-FileHash karoptimus-windows-x64.zip -Algorithm SHA256).Hash.ToLower()</code></pre></div></details>
-      <details><summary>For the terminal: uv, and the app as a Python package</summary><p>uv runs the line above. If you don't have it yet, do this in PowerShell, then close PowerShell and open it again:</p><div class="command"><pre><code>winget install --id=astral-sh.uv -e</code></pre></div><p>This keeps the commands, the window and Karo's engine:</p><div class="command"><pre><code>uv tool install --index https://abetlen.github.io/llama-cpp-python/whl/vulkan "karoptimus[windows,gui,ai] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-1.0.1-py3-none-any.whl"</code></pre></div></details>
+      <details><summary>The first start</summary> <p>Unpack the file and start <code>karoptimus.exe</code>. The app isn't signed yet, so Windows says once that it doesn't know the publisher. If the checksum is right, choose <strong>More info</strong> and <strong>Run anyway</strong>.</p></details>
+      <details><summary>Compare the checksum</summary> <p>In PowerShell, in the folder of your download. It has to say <strong>True</strong>:</p> <div class="command"><pre><code>Invoke-WebRequest https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/SHA256SUMS.txt -OutFile SHA256SUMS.txt -UseBasicParsing; (Get-FileHash karoptimus-windows-x64.zip).Hash -in (-split (Get-Content SHA256SUMS.txt -Raw))</code></pre></div></details>
+      <details><summary>uv, and the app as a Python package</summary> <p>uv runs the line for engineers. If you don't have it yet, do this in PowerShell, then close PowerShell and open it again:</p> <div class="command"><pre><code>winget install --id=astral-sh.uv -e</code></pre></div> <p>This keeps the commands, the window and Karo's engine:</p> <div class="command"><pre><code>uv tool install --index https://abetlen.github.io/llama-cpp-python/whl/vulkan "karoptimus[windows,gui,ai] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-1.0.2-py3-none-any.whl"</code></pre></div></details>
     </div>
     <div class="panel" id="get-macos" data-system="macOS">
       <div class="offer">
-        <a class="pill large" href="https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-macos-arm64.zip">Download KarOptimus for macOS</a>
-        <p class="fine">One app, nothing to install. For Macs with Apple Silicon. Or run the quick check in a terminal:</p>
-        <div class="command slim"><pre><code>uvx --from "karoptimus[macos] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-1.0.1-py3-none-any.whl" karoptimus run --level l1</code></pre></div>
+        <a class="pill large" href="https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-macos-arm64.zip">Download KarOptimus for macOS</a>
+        <p class="fine">One app, nothing to install. For Macs with Apple Silicon. Karo's AI engine is inside. Its model, up to 2.5 GB, comes once, when you ask for it.</p>
+        <div class="command terminal"><details><summary>For engineers: run in terminal</summary> <pre><code>uvx --from "karoptimus[macos] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-1.0.2-py3-none-any.whl" karoptimus run --level l1</code></pre></details></div>
       </div>
-      <details><summary>The first start</summary><p>Unpack the file and open KarOptimus. The app isn't signed yet, so macOS stops the first start. If the checksum is right, open <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, and choose <strong>Open Anyway</strong>.</p></details>
-      <details><summary>Compare the checksum</summary><p>Fetch the list next to your download, then compare:</p><div class="command"><pre><code>curl -LO https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/SHA256SUMS.txt</code></pre></div><div class="command"><pre><code>shasum -a 256 --check --ignore-missing SHA256SUMS.txt</code></pre></div></details>
-      <details><summary>For the terminal: uv, and the app as a Python package</summary><p>uv runs the line above. If you don't have it yet:</p><div class="command"><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre></div><p>This keeps the commands, the window and Karo's engine:</p><div class="command"><pre><code>uv tool install --index https://abetlen.github.io/llama-cpp-python/whl/metal "karoptimus[macos,gui,ai] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/karoptimus-1.0.1-py3-none-any.whl"</code></pre></div></details>
+      <details><summary>The first start</summary> <p>Unpack the file and open KarOptimus. The app isn't signed yet, so macOS stops the first start. If the checksum is right, open <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, and choose <strong>Open Anyway</strong>.</p></details>
+      <details><summary>Compare the checksum</summary> <p>In the folder of your download. It has to say <strong>OK</strong>:</p> <div class="command"><pre><code>curl -LO https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/SHA256SUMS.txt &amp;&amp; shasum -a 256 --check --ignore-missing SHA256SUMS.txt</code></pre></div></details>
+      <details><summary>uv, and the app as a Python package</summary> <p>uv runs the line for engineers. If you don't have it yet:</p> <div class="command"><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre></div> <p>This keeps the commands, the window and Karo's engine:</p> <div class="command"><pre><code>uv tool install --index https://abetlen.github.io/llama-cpp-python/whl/metal "karoptimus[macos,gui,ai] @ https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/karoptimus-1.0.2-py3-none-any.whl"</code></pre></div></details>
     </div>
     <div class="panel" id="get-android" data-system="Android" data-state="In Closed Testing">
       <h3>In Closed Testing (API 36 · 16 KB verified)</h3>
       <p>The closed test on Google Play opens first to a small invited group. So far the app has run on emulators, and a real phone comes next. There is no .apk to download.</p>
       <p>The check at the top of this page works in your phone's browser today.</p>
     </div>
-    <p class="fine">Version 1.0.1. <a href="https://github.com/TheMLEngineer/karoptimus/releases/tag/v1.0.1">All files of the release</a>, with <a href="https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.1/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+    <p class="fine">Version 1.0.2. <a href="https://github.com/TheMLEngineer/karoptimus/releases/tag/v1.0.2">All files of the release</a>, with <a href="https://github.com/TheMLEngineer/karoptimus/releases/download/v1.0.2/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
   </div>
+  <details class="drawer own">
+    <summary>Open a report that you already have</summary>
+    <p class="fine"><label for="file">Choose web_report.json from this check, or report.json out of a bundle of the app. It's read on this page and goes nowhere.</label></p>
+    <input type="file" id="file" accept=".json,application/json">
+    <div id="own" aria-live="polite"></div>
+  </details>
   <div class="help">
     <h3>Nine more machines</h3>
     <p>One PC has been measured so far, and the marks need ten. If you like, export a report without the names of your programs and hand it over yourself. Nothing is ever sent by the app.</p>

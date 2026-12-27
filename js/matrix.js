@@ -54,7 +54,7 @@ for (let place = 0; place < N * N; place++) {
   const cell = document.createElement("button");
   cell.type = "button";
   cell.addEventListener("click", () => flip(place));
-  cells.append(cell);
+  cells.append(" ", cell);
 }
 cells.addEventListener("keydown", event => {
   const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: N, ArrowUp: -N }[event.key];
