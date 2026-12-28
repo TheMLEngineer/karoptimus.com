@@ -240,13 +240,20 @@ select, input[type="file"] { font: inherit; font-size: 0.9375rem; color: var(--i
 .map { display: block; width: 100%; height: auto; }
 .map.tall { display: none; }
 
+/* The app, as it looks */
+.shot img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.6vw, 20px); border: 1px solid var(--edge-strong); }
+.shot figcaption { color: var(--soft); max-width: 68ch; margin-top: 20px; }
+.shot strong { color: var(--ink); font-weight: 600; }
+.shot em { font-style: normal; color: var(--ink); }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; margin-top: 56px; }
+
 /* Eight wishes, eight signs */
 .kinds { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 80px); }
 .kinds li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; align-items: start; }
 .kinds .glyph { width: 56px; height: 56px; }
 .kinds p { color: var(--soft); }
 .kinds .fine { color: var(--quiet); margin-top: 4px; }
-.free { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(32px, 6vw, 80px); margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--edge); }
+.free { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(32px, 6vw, 80px); margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--edge); }
 .free p { color: var(--soft); }
 .free strong { color: var(--ink); font-weight: 600; }
 
@@ -339,7 +346,7 @@ footer .by { color: var(--ink); font-size: 1rem; }
 
 @media (max-width: 800px) {
   .bar .place { display: none; }
-  .three, .pillars, .tiles, .try, .voice, .kinds, .free { grid-template-columns: minmax(0, 1fr); }
+  .three, .pillars, .tiles, .try, .voice, .kinds, .free, .shots { grid-template-columns: minmax(0, 1fr); }
   .tile, .tile.wide, .tile.half { grid-column: 1 / -1; min-height: 0; padding-top: 44px; }
   .pillars { gap: 34px; }
   .count { margin-bottom: 10px; }

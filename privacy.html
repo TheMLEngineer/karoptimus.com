@@ -51,6 +51,7 @@
 <tr><td data-label="What">A random number for this installation</td> <td data-label="Why">to tell your own runs from others in the history. It's made on your device and says nothing about you</td> <td data-label="Where it can go">it's inside a report that you share</td></tr>
 <tr><td data-label="What">Names of programs that hold much memory</td> <td data-label="Why">to tell you what to close</td> <td data-label="Where it can go">they're inside a report that you share. <code>--no-program-names</code> leaves them out</td></tr>
 <tr><td data-label="What">Questions to the assistant Karo and its answers</td> <td data-label="Why">Karo is a language model that runs on your own device</td> <td data-label="Where it can go">nowhere</td></tr>
+<tr><td data-label="What">What you do in AI Studio: chats, photos and recordings that you open, pictures and clips that you make</td> <td data-label="Why">the models there run on your own computer too. Chats and texts are gone when you close their tab. Pictures and clips lie in the folder of the app for 7 days, and longer only if you save them</td> <td data-label="Where it can go">nowhere, unless you save or share something yourself</td></tr>
 </tbody></table></div>
 <p>A report never holds your name, your user name, the name of your computer, a serial number, a location or a list of your files.</p>
 <h2>Which connections the program makes</h2>
@@ -62,12 +63,13 @@
 <tr><td data-label="When">Only if you start the tests of the network or the long check</td> <td data-label="What">A public file, the source code of NumPy 2.0.0, is loaded and its checksum compared (NIC-01, NIC-02)</td> <td data-label="To whom"><code>pypi.org</code> and <code>files.pythonhosted.org</code></td> <td data-label="How to avoid it">don't start these tests, or use offline mode</td></tr>
 <tr><td data-label="When">Only if you start the tests of the network or the long check</td> <td data-label="What">Small echo requests to your own router (NIC-03)</td> <td data-label="To whom">your router, at home</td> <td data-label="How to avoid it">don't start these tests, or use offline mode</td></tr>
 <tr><td data-label="When">Only if you start the tests of the network or the long check</td> <td data-label="What">One connection that is opened and closed again without content. It's a planted fault: the program must notice its own connection (NIC-05)</td> <td data-label="To whom"><code>www.cloudflare.com</code></td> <td data-label="How to avoid it">don't start these tests, or use offline mode. There the fault is planted without a packet</td></tr>
-<tr><td data-label="When">Only after you tap or type that you want a language model</td> <td data-label="What">The file of the model. Its SHA-256 is compared before it's used</td> <td data-label="To whom"><code>huggingface.co</code> and its storage servers</td> <td data-label="How to avoid it">don't download a model</td></tr>
+<tr><td data-label="When">Only after you tap <code>Get</code>, or type that you want a model</td> <td data-label="What">The files of the model. Their SHA-256 is compared before they're used</td> <td data-label="To whom"><code>huggingface.co</code> and its storage servers</td> <td data-label="How to avoid it">don't download a model</td></tr>
+<tr><td data-label="When">Only on a PC, with the first <code>Get</code> of a model for pictures, clips or recordings</td> <td data-label="What">The engine that runs it: stable-diffusion.cpp or whisper.cpp, an exact release whose SHA-256 is compared</td> <td data-label="To whom"><code>github.com</code> and its storage servers</td> <td data-label="How to avoid it">don't get such a model</td></tr>
 <tr><td data-label="When">Only on a PC, when the window is opened for the first time</td> <td data-label="What">Flet, the toolkit of the window, loads its own window program once</td> <td data-label="To whom"><code>github.com</code></td> <td data-label="How to avoid it">use the command line, which needs no window</td></tr>
 </tbody></table></div>
-<p>Some buttons open a page in your own browser: a guide of another project, "Report a problem" at <code>github.com</code>, or this policy at <code>karoptimus.com</code>. Your browser asks for that page, and the program adds nothing about you or your device to the address.</p>
+<p>Some buttons open a page in your own browser: how to share a report, "Report a problem" at <code>github.com</code>, or this policy at <code>karoptimus.com</code>. Your browser asks for that page, and the program adds nothing about you or your device to the address.</p>
 <p>Installing or updating the program is a download too, from Google Play or GitHub. If you install Karo's engine with the command that the window or the guide shows, your installer also asks <code>abetlen.github.io</code>, the package index of llama-cpp-python. The program itself never does. Their own rules apply there.</p>
-<p>Offline mode closes the program's network completely. Karo, the assistant, has none at any time: the test NIC-05 counts the connections that it opens, and the right number is 0.</p>
+<p>Offline mode closes the program's network completely. Karo, the assistant, has none at any time, and neither has a model in AI Studio: the test NIC-05 counts the connections that they open, and the right number is 0.</p>
 <h2>Checks that start by themselves</h2>
 <p>They're off. If you switch one on, in the settings or with <code>karoptimus schedule</code>, the system of your PC starts it, and it makes the same connections as a check that you start yourself. Offline mode counts for it too. Its result stays in a log and a report on your device, and a notification is shown by your own desktop. Switching it off takes the entry in your system away again.</p>
 <h2>Details for a problem</h2>
@@ -90,7 +92,7 @@
 <p>Everything stays until you delete it. On Android, uninstalling the app deletes all its reports, its history and its models, and the app has switched off that Android copies them into a backup. On a PC, uninstalling the program leaves these two folders, which you can delete at any time:</p>
 <ul>
 <li>reports, history and settings: <code>.local/state/karoptimus</code> in your home folder</li>
-<li>models: <code>.cache/karoptimus</code> in your home folder</li>
+<li>models and engines: <code>.cache/karoptimus</code> in your home folder</li>
 </ul>
 <p>There is nothing for us to delete, because we have nothing.</p>
 <h2>Children</h2>

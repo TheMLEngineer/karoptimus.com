@@ -239,8 +239,18 @@ export class Check {
       }
       return best;
     };
+    // A card climbs to its full memory clock in steps of up to a second, so the first copies can be slower than it is.
+    // The measurement begins when two seconds of copies have found nothing faster. A clock that stays low stays low.
+    let settled = 0;
+    for (const start = performance.now(), best = { at: start }; performance.now() - best.at < 2000
+        && performance.now() - start < 10000;) {
+      const now = await gb_s(this.block_mib, 1);
+      if (now > settled * 1.02) best.at = performance.now();
+      settled = Math.max(settled, now);
+    }
     const sizes = [this.block_mib / 4, this.block_mib / 2, this.block_mib], speeds = [];
     for (const mib of sizes) speeds.push(await gb_s(mib, 4));
+    speeds.push(Math.max(settled, speeds.pop()));
     const measured = speeds.at(-1);
     this.speeds.card = Math.max(...speeds);
     this.show("speed", { what: "card", gb_s: measured });
