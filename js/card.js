@@ -153,9 +153,16 @@ export class Product {
     return made;
   }
 
-  /** Flips the lowest bit of one number of the result, in the card's own memory. */
+  /** Flips the lowest bit of one number of the result, in the card's own memory. Never of a zero: that makes a number
+      too small for any sum, and a check that misses it isn't broken. */
   async flip() {
-    const word = (this.random() >>> 0) % (Product.N ** 2);
+    const n = Product.N;
+    let word = 0, right = 0;
+    while (!right) {
+      word = (this.random() >>> 0) % (n * n);
+      const row = word - word % n;
+      for (let m = 0; m < n; m++) right += this.a[row + m] * this.b[m * n + word % n];
+    }
     await this.card.run([await this.card.work("flip", [this.buffers[2]], [1], word)]);
   }
 

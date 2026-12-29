@@ -5,8 +5,13 @@ const N = 8, ROUNDS = 20;
 const cells = document.getElementById("cells"), answer = document.getElementById("answer");
 const random = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const whole = () => Float32Array.from({ length: N * N }, () => (random() & 63) - 32);
-const a = whole(), b = whole(), c = new Float32Array(N * N);
-for (let i = 0; i < N; i++) for (let k = 0; k < N; k++) for (let j = 0; j < N; j++) c[i * N + j] += a[i * N + k] * b[k * N + j];
+let a, b, c;
+do {        // no zero in the result: its last bit is a number with 44 zeros behind the point, and no sum can see that
+  a = whole();
+  b = whole();
+  c = new Float32Array(N * N);
+  for (let i = 0; i < N; i++) for (let k = 0; k < N; k++) for (let j = 0; j < N; j++) c[i * N + j] += a[i * N + k] * b[k * N + j];
+} while (c.includes(0));
 let flipped = null, at = 0;
 
 function check() {

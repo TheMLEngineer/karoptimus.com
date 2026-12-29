@@ -1,102 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karthikeyan Muthu, server test automation</title>
-<meta name="description" content="Python checks for AI server hardware, published with their evidence.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Karthikeyan Muthu: AI infrastructure and hardware validation</title>
+<meta name="description" content="Senior Software Engineer. Maker of KarOptimus: 71 hardware tests that first have to catch a fault of their own, and an offline AI that explains the result.">
 <link rel="canonical" href="https://karoptimus.com/portfolio/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Karthikeyan Muthu, server test automation">
-<meta property="og:description" content="Python checks for AI server hardware, published with their evidence.">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="KarOptimus">
+<meta property="og:title" content="Karthikeyan Muthu: AI infrastructure and hardware validation">
+<meta property="og:description" content="Maker of KarOptimus: 71 hardware tests that first have to catch a fault of their own, and an offline AI that explains the result.">
 <meta property="og:url" content="https://karoptimus.com/portfolio/">
-<meta property="og:image" content="https://karoptimus.com/portfolio/og.png">
+<meta property="og:image" content="https://karoptimus.com/og-card.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karthikeyan Muthu, Senior Software Engineer, server test automation">
+<meta property="og:image:alt" content="KarOptimus. Test your machine. Before you trust its AI.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
-*{box-sizing:border-box}
-html{background:#000;color:#f2f2f2;font:400 18px/1.5 "IBM Plex Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-body{margin:0;padding:48px 24px 64px}
-h1{margin:0 0 24px;font-size:40px;font-weight:400;line-height:1.1;letter-spacing:-.02em}
-h2{margin:64px 0 16px;font-size:24px;font-weight:600;line-height:1.25}
-p{margin:0 0 16px;max-width:34em}
-.quiet{color:#a3a3a3}
-.small{font-size:16px}
-a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-a:hover{text-decoration-thickness:2px}
-a:focus-visible{outline:2px solid #fff;outline-offset:4px}
-nav ul{list-style:none;margin:16px 0 0;padding:0}
-nav a,td a{display:inline-flex;align-items:center;min-height:44px}
-table{width:100%;border-collapse:collapse}
-table,tbody,tr,td{display:block}
-thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-tbody tr{border-top:1px solid #5c5c5c;padding:16px 0}
-tbody tr:last-child{border-bottom:1px solid #5c5c5c}
-td{padding:0}
-.verdict{font-size:24px;font-weight:600}
-footer{margin-top:64px}
-@media (min-width:760px){
-body{padding:96px 48px 96px clamp(48px,12vw,176px);max-width:1180px}
-h1{font-size:56px}
-nav ul{display:flex;gap:32px}
-table{display:table}
-thead{position:static;width:auto;height:auto;clip-path:none;display:table-header-group}
-tbody{display:table-row-group}
-tr,tbody tr,tbody tr:last-child{display:table-row;border:0}
-td,th{display:table-cell;padding:16px 24px 16px 0;text-align:left;vertical-align:top;border-bottom:1px solid #5c5c5c}
-th{font-size:16px;font-weight:400;color:#a3a3a3;padding-top:0}
-td:first-child,td:last-child{white-space:nowrap}
-td:last-child{padding-right:0}
-td a{min-height:27px}
-.verdict{line-height:27px}
-}
-</style>
+<meta name="twitter:title" content="Karthikeyan Muthu: AI infrastructure and hardware validation">
+<meta name="twitter:description" content="Maker of KarOptimus: 71 hardware tests that first have to catch a fault of their own, and an offline AI that explains the result.">
+<meta name="twitter:image" content="https://karoptimus.com/og-card.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-<header>
-<h1>Karthikeyan Muthu</h1>
-<p>Senior Software Engineer at HCLTech. I write the Python automation that validates data-centre servers.</p>
-<p>Here I publish hardware checks with their evidence.</p>
-<nav aria-label="Links">
-<ul>
-<li><a href="resume.pdf">Résumé (PDF)</a></li>
-<li><a href="https://github.com/TheMLEngineer">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/themlengineer/">LinkedIn</a></li>
-<li><a href="mailto:legacybuilderkarthik@gmail.com">Email</a></li>
-</ul>
-</nav>
+<a class="skip" href="#main">Skip to the content</a>
+<!-- bar -->
+<header class="bar">
+  <nav aria-label="Main">
+    <a class="name" href="../"><img src="../favicon.svg" alt="" width="26" height="26"> <span>KarOptimus</span></a>
+    <a class="place home" href="../">Home</a>
+    <a class="place" href="../#how">How it works</a>
+    <a class="place" href="../#proof">Proof</a>
+    <a class="place" href="../portfolio/" aria-current="page">Portfolio</a>
+    <a class="take" href="../#get">Download</a>
+  </nav>
 </header>
-<main>
-<h2 id="log">Ship log</h2>
-<table aria-labelledby="log">
-<thead>
-<tr><th scope="col">Date</th><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr>
-</thead>
-<tbody>
-<tr>
-<td class="quiet"><time datetime="2026-12-27">27 Dec 2026</time></td>
-<td><a href="../">KarOptimus v1.1.0</a>, a check for your own machine before you trust the AI on it. In the browser, or as an app for Linux, Windows and macOS<br><span class="quiet small">RTX 4090 laptop: 13 of the 14 quick tests are OK. The one note: the processor briefly met its built-in heat limit.<br>Each test first plants a fault of its own and has to catch it. Without that it gives no verdict.<br>KarOptimus is a personal, non-commercial research project built in spare time on personal hardware. Code by Claude, an AI, from public sources.</span></td>
-<td class="verdict">13 OK, 1 NOTE</td>
-<td><a href="../sample-report.html">Report</a><br><a href="https://github.com/TheMLEngineer/karoptimus">Source on GitHub</a></td>
-</tr>
-<tr>
-<td class="quiet"><time datetime="2026-12-23">23 Dec 2026</time></td>
-<td>GPU PCIe link test. Runs on AutoVal, the Open Compute Project's open-source hardware test framework<br><span class="quiet small">RTX 4090 Laptop GPU: held Gen4 x8 in all 36 readings under load, the most that GPU and slot allow together. The GPU alone could use x16.<br>In simulation it caught all 10 planted link faults, passed all 4 healthy setups, and reported an error, never a PASS, in the 5 cases it couldn't judge.<br>Code by Claude, an AI, from public sources. Run on my own laptop.</span></td>
-<td class="verdict">PASS</td>
-<td><a href="evidence/pcie-link.json">Report (JSON)</a><br><a href="evidence/pcie-link-ocp-log.txt">OCP log</a><br><a href="evidence/planted-faults.json">Planted faults (JSON)</a><!--CODE-LINK--></td>
-</tr>
-</tbody>
-</table>
+<!-- end bar -->
+<main id="main">
+<!-- back -->
+<p class="back"><a href="../">← Back to KarOptimus</a></p>
+<!-- end back -->
+
+<section class="person" aria-labelledby="person">
+  <h1 id="person">Karthikeyan Muthu</h1>
+  <p class="lead">Senior Software Engineer · AI Infrastructure &amp; Hardware Validation</p>
+  <div class="actions left">
+    <a class="pill" href="resume.pdf">Résumé (PDF)</a>
+    <a class="pill quiet" href="https://github.com/TheMLEngineer">GitHub</a>
+    <a class="pill quiet" href="https://www.linkedin.com/in/themlengineer/">LinkedIn</a>
+    <a class="pill quiet" href="mailto:hello@karoptimus.com">hello@karoptimus.com</a>
+  </div>
+</section>
+
+<section class="work" aria-labelledby="work">
+  <header>
+    <h2 id="work">KarOptimus</h2>
+    <p>It proves that a computer calculates correctly and stays fast when it's warm, then runs an AI on it that stays offline. For Linux, Windows and macOS.</p>
+    <div class="actions left">
+      <a class="pill" href="../">Launch KarOptimus ›</a>
+      <a class="pill quiet" href="../sample-report.html">Live RTX 4090 Report ›</a>
+    </div>
+  </header>
+  <figure class="shot">
+    <img src="../app-health.webp" width="2400" height="1600" decoding="async" alt="KarOptimus after a check of an RTX 4090 laptop: one verdict, four rings, and a card for each number with its usual range">
+  </figure>
+</section>
+
+<dl class="six" aria-label="What is proven">
+  <div><dt>71</dt> <dd><strong>tests</strong> From single bits in memory to the answers of an AI</dd></div>
+  <div><dt>4/4</dt> <dd><strong>fault-proof detector</strong> It plants its own faults and has to catch every one before a verdict</dd></div>
+  <div><dt>23,275</dt> <dd><strong>GPU operations</strong> Compared with the processor on an RTX 4090 laptop, all inside the engine's limits</dd></div>
+  <div><dt>5.5%</dt> <dd><strong>off the roofline forecast</strong> Qwen3-14B: 49.3 tokens per second forecast, 52.0 measured</dd></div>
+  <div><dt>0</dt> <dd><strong>outbound bytes from Karo</strong> 346 looks at the system's own list during one run, and no connection to the outside</dd></div>
+  <div><dt>3 → 1</dt> <dd><strong>3 systems, 1 SHA-256</strong> One recorded run, judged again on Linux, Windows and macOS, to the same byte</dd></div>
+</dl>
+
+<section class="thesis" aria-labelledby="thesis">
+  <div>
+    <h2 id="thesis">First test the detector. Then the machine.</h2>
+    <p>A chip can be wrong without an error message. An AI on top of it then writes nonsense, and nobody knows which layer to blame. So KarOptimus tests the detector before it tests the machine.</p>
+    <p>I set the goal, the tests, the planted faults and the marks. Claude, an AI, wrote the code from public sources.</p>
+  </div>
+  <ol>
+    <li><h3>Plant a fault</h3> <p>A flipped bit, a wrong sum, a false sensor reading. A test that misses its own fault gives no verdict at all.</p></li>
+    <li><h3>Measure in isolation</h3> <p>Each test runs in its own process with a hard time limit. One lease guards the graphics card, and it gives all the memory back.</p></li>
+    <li><h3>Judge without chance</h3> <p>The verdict is a pure function of the recorded values. What couldn't be measured is called NOT_CHECKED and never counts as OK.</p></li>
+    <li><h3>Let anybody repeat it</h3> <p>A run becomes one file with its checksums. Another machine gets the same report from it, byte for byte.</p></li>
+  </ol>
+</section>
+
+<nav class="shelf three-of" aria-label="Read more">
+  <a href="https://github.com/TheMLEngineer/karoptimus/blob/main/docs/ENGINEERING_NOTES.md">Engineering Notes ›</a>
+  <a href="https://github.com/TheMLEngineer/karoptimus/blob/main/docs/case-studies.md">Case Studies ›</a>
+  <a href="https://github.com/TheMLEngineer/karoptimus">Source on GitHub ›</a>
+</nav>
+
 </main>
-<footer class="quiet small">
-<p>Views and projects here are my own, not HCLTech's. Updated 27 Dec 2026.</p>
+<footer class="foot">
+  <p>Views and personal projects here are my own, built outside work hours on personal hardware. KarOptimus is non-commercial and free for personal use.</p>
+  <p class="links"><a href="../">← Back to KarOptimus Home</a> <a href="../privacy.html">Privacy</a> <a href="mailto:hello@karoptimus.com">hello@karoptimus.com</a></p>
 </footer>
 </body>
 </html>

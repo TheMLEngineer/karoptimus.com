@@ -1,7 +1,7 @@
-// The check on the page. One tap starts it, nothing is asked first. It counts four steps for people, lights up its six
-// fields of the chip further down, and ends with a verdict in plain words. The drawer has everything for engineers.
+// The check on the page. One tap starts it, nothing is asked first. It counts four steps for people and
+// ends with a verdict in plain words, the app for this system, and two ways to help. The drawer has everything for engineers.
 import { Check, Stopped } from "./check.js";
-import { offer } from "./get.js";
+import { calibrate, offer } from "./get.js";
 import { el, fill, hardware_words, heat_words, math_words, models_table, plain_name, put, save, test_row, tile,
   verdict_box, verdict_words } from "./show.js";
 
@@ -43,22 +43,15 @@ function step(id, kind, told = "") {
   if (kind === "running") at("now").textContent = `Step ${number} of ${STEPS.length}: ${STEPS[number - 1].words}`;
 }
 
-function light(test_id, kind) {
-  at(`cell-${test_id}`).setAttribute("class", `cell ${kind}`);
-}
-
 function begin() {
   done = [];
   at("progress").value = 0;
   at("faults").replaceChildren();
   at("rows").replaceChildren();
   for (const { id } of STEPS) step(id, "waiting");
-  for (const test_id of ORDER) light(test_id, "waiting");
-  at("die").classList.add("live");
   step("alarm", "running");
   at("curve").hidden = true;
   at("notice").hidden = true;
-  at("die-told").textContent = "The six fields of this check light up as they are done.";
   show("live");
   at("check").scrollIntoView({ block: "start" });
   const began = performance.now(), tick = () => { at("clock").textContent = `${Math.floor((performance.now() - began) / 1000)} s`; };
@@ -112,11 +105,9 @@ const on = {
   begin: test_id => {
     step(STEPS.find(one => one.tests.includes(test_id)).id, "running");
     at("now").textContent += ` (${plain_name(test_id)}, ${test_id})`;
-    light(test_id, "running");
   },
   end: test => {
     done.push(test);
-    light(test.id, test.status);
     put(at("rows"), test_row(test));
     at("progress").value = 3 + ORDER.slice(0, ORDER.indexOf(test.id) + 1).reduce((sum, name) => sum + SHARE[name], 0);
     const { id, tests } = STEPS.find(one => one.tests.at(-1) === test.id) ?? {};
@@ -155,13 +146,14 @@ function finish(report) {
     tile("Math accuracy", ...math_words(report)), tile("Speed & heat", ...heat_words(report)),
     tile("Hardware seen", ...hardware_words(report)));
   fill(at("next"), el("p", { class: "bridge" }, "Browsers lock away temperature sensors, SSD health, battery wear, and exact "
-    + "free graphics memory to protect your privacy. Ready for all 71 checks and Karo, your offline AI?"), offer());
+    + "free graphics memory to protect your privacy. Ready for all 71 checks and Karo, your offline AI?"), offer(),
+  // Asked only after something good happened, and never after a fault.
+  ["OK", "NOTE"].includes(status) ? calibrate() : null);
   at("official").replaceChildren(verdict_box(report));
   at("models").replaceChildren(models_table(report));
   fill(at("files"), button("save", "Download web_report.json", () => save("web_report.json", text)),
     button("save-lines", "Download telemetry.jsonl", () => save("telemetry.jsonl", stream, "application/jsonl")));
   at("raw").textContent = text;
-  at("die-told").textContent = "Six of 71 fields are lit. That's what a browser can reach. The app lights up the others.";
   show("report");
   at("report").focus({ preventScroll: true });
   at("check").scrollIntoView({ block: "start" });
@@ -181,8 +173,6 @@ async function start() {
     at("notice").textContent = error instanceof Stopped || check?.stopped ? "Stopped by you. Nothing was judged."
       : `The check broke off, and nothing was judged: ${error.message}.`;
     at("notice").hidden = false;
-    at("die").classList.remove("live");
-    at("die-told").textContent = at("die-told").dataset.idle;
     show("idle");
     at("start").focus({ preventScroll: true });
     globalThis.karoptimus = { error: String(error.message) };
@@ -192,7 +182,6 @@ async function start() {
   }
 }
 
-at("die-told").dataset.idle = at("die-told").textContent;
 for (const { id, words } of STEPS) put(at("steps"), el("li", { id: `step-${id}`, class: "waiting" }, el("span", {}, words),
   " ", el("span", { class: "got" })));
 at("stop").addEventListener("click", () => check?.stop());

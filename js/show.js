@@ -127,8 +127,12 @@ export function verdict_words(report) {
   const slow = [["COOL-01", "it eased off during 20 seconds of full work"], ["VRAM-04", "its graphics memory was slower than in the run before"],
     ["AI-01", "it stayed below its forecast speed, so another program may be using it"]]
     .filter(([test_id]) => ["NOTE", "FAIL"].includes(of[test_id])).map(([, words]) => words);
-  return { status: slow.length ? "NOTE" : "OK", title: `Your ${and(right)} calculated without a single error.`, scope,
-    line: slow.length ? `One thing to know: ${and(slow)}.` : of["COOL-01"] === "OK" ? "And it kept its speed during 20 seconds of full work. Well done, machine." : "Every planted fault was caught before that." };
+  const parts_right = and(right), all = right.length === Object.keys(PARTS).length;
+  const errors = all ? `${parts_right[0].toUpperCase()}${parts_right.slice(1)} made not a single error` : "Not a single error";
+  return { status: slow.length ? "NOTE" : "OK", scope,
+    title: all ? "Your machine's math is spotless ✓" : `Your ${parts_right} got every sum right ✓`,
+    line: slow.length ? `${errors}. One thing to know: ${and(slow)}.` : of["COOL-01"] === "OK"
+      ? `${errors}, and the speed held during 20 seconds of full work. Well done, machine.` : `${errors}. Every planted fault was caught before that.` };
 }
 
 export function tile(name, big, words) {
@@ -182,6 +186,40 @@ export function models_table(report) {
     el("thead", {}, el("tr", {}, ...["Model", "Needs", "Speed"].map(head => el("th", { scope: "col" }, head)))),
     el("tbody", {}, ...report.match.candidates.map(one => el("tr", {}, el("td", {}, one.model),
       el("td", { class: "number" }, `${(one.weights_gb + one.kv_gb).toFixed(1)} GB with its chat`), el("td", {}, speed(one))))))));
+}
+
+// ---- One of several ----
+
+/** A row of buttons over their panels: a press, the arrow keys, Home and End. Without a script all panels stand below
+ * each other with their headings. `told` gives what stands on the button of a panel. Returns the way to choose one. */
+export function tabs(row, panels, told) {
+  const choose = (place, focus = false) => {
+    panels.forEach((panel, at) => { panel.hidden = at !== place; });
+    [...row.children].forEach((tab, at) => {
+      tab.setAttribute("aria-selected", String(at === place));
+      tab.tabIndex = at === place ? 0 : -1;
+    });
+    const tab = row.children[place];
+    if (focus) tab.focus({ preventScroll: true });
+    // A row that is wider than a phone slides, so that the chosen button and its neighbours can be seen.
+    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2 });
+  };
+  panels.forEach((panel, place) => {
+    const tab = el("button", { type: "button", role: "tab", id: `tab-${panel.id}`, "aria-controls": panel.id }, ...told(panel));
+    tab.addEventListener("click", () => choose(place));
+    put(row, tab);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+  });
+  row.addEventListener("keydown", event => {
+    const now = [...row.children].indexOf(document.activeElement), last = panels.length - 1;
+    const next = { ArrowRight: now === last ? 0 : now + 1, ArrowLeft: now === 0 ? last : now - 1, Home: 0, End: last }[event.key];
+    if (next === undefined || now < 0) return;
+    event.preventDefault();
+    choose(next, true);
+  });
+  row.hidden = false;
+  return choose;
 }
 
 // ---- Copy, files ----
